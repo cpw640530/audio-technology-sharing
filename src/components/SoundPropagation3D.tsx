@@ -32,10 +32,37 @@ export default function SoundPropagation3D({ displacements, language, children }
     const particles = new THREE.InstancedMesh(geometry, material, 49 * 4 * 4);
     particles.frustumCulled = false;
     scene.add(particles); resources.push(geometry, material);
-    const plateGeometry = new THREE.BoxGeometry(.07, 2.1, 2.1);
-    const plateMaterial = new THREE.MeshStandardMaterial({ color: "#267c70", transparent: true, opacity: .28 });
-    const plate = new THREE.Mesh(plateGeometry, plateMaterial);
-    scene.add(plate); resources.push(plateGeometry, plateMaterial);
+    const speaker = new THREE.Group();
+    speaker.position.x = -4.25;
+    scene.add(speaker);
+    const frameMaterial = new THREE.MeshStandardMaterial({ color: "#35433f", roughness: .65 });
+    const coneMaterial = new THREE.MeshStandardMaterial({ color: "#267c70", roughness: .7, side: THREE.DoubleSide });
+    const surroundMaterial = new THREE.MeshStandardMaterial({ color: "#66756f", roughness: .9, side: THREE.DoubleSide });
+    const rimGeometry = new THREE.TorusGeometry(1.23, .075, 12, 64);
+    const rim = new THREE.Mesh(rimGeometry, frameMaterial);
+    rim.rotation.y = Math.PI / 2;
+    speaker.add(rim);
+    const magnetGeometry = new THREE.CylinderGeometry(.43, .43, .4, 32);
+    const magnet = new THREE.Mesh(magnetGeometry, frameMaterial);
+    magnet.rotation.z = -Math.PI / 2;
+    magnet.position.x = -.9;
+    speaker.add(magnet);
+    const diaphragm = new THREE.Group();
+    speaker.add(diaphragm);
+    const coneGeometry = new THREE.CylinderGeometry(1.02, .25, .55, 48, 1, true);
+    const cone = new THREE.Mesh(coneGeometry, coneMaterial);
+    cone.rotation.z = -Math.PI / 2;
+    cone.position.x = -.275;
+    diaphragm.add(cone);
+    const capGeometry = new THREE.SphereGeometry(.26, 24, 16);
+    const cap = new THREE.Mesh(capGeometry, coneMaterial);
+    cap.scale.x = .55;
+    cap.position.x = -.55;
+    diaphragm.add(cap);
+    const surroundGeometry = new THREE.RingGeometry(1.02, 1.2, 48);
+    surroundGeometry.rotateY(Math.PI / 2);
+    speaker.add(new THREE.Mesh(surroundGeometry, surroundMaterial));
+    resources.push(frameMaterial, coneMaterial, surroundMaterial, rimGeometry, magnetGeometry, coneGeometry, capGeometry, surroundGeometry);
     const probeBox = new THREE.BoxGeometry(.01, 2.2, 2.2);
     const probeGeometry = new THREE.EdgesGeometry(probeBox);
     probeBox.dispose();
@@ -61,11 +88,19 @@ export default function SoundPropagation3D({ displacements, language, children }
           }
         }
         particles.instanceMatrix.needsUpdate = true;
-        plate.position.x = -4.25 + value[0];
+        diaphragm.position.x = value[0];
+        // Inner suspension follows the cone; its outer edge stays on the fixed frame.
+        const positions = surroundGeometry.attributes.position;
+        for (let i = 0; i < positions.count; i++) {
+          const radius = Math.hypot(positions.getY(i), positions.getZ(i));
+          positions.setX(i, value[0] * Math.max(0, Math.min(1, (1.2 - radius) / .18)));
+        }
+        positions.needsUpdate = true;
+        surroundGeometry.computeVertexNormals();
         marker.position.set(value[24], .25, .75);
         render();
       },
-      reset() { camera.position.set(3.5, 3.1, 12.5); controls.target.set(0, .2, 0); controls.update(); render(); }
+      reset() { camera.position.set(3.5, 3.1, 12.5); controls.target.set(-.6, .2, 0); controls.update(); render(); }
     };
     const resize = () => {
       const { width, height } = container.getBoundingClientRect();
@@ -73,7 +108,7 @@ export default function SoundPropagation3D({ displacements, language, children }
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       // Keep the whole air volume visible even on a portrait screen.
-      camera.zoom = Math.min(1.8, width / height / 1.25);
+      camera.zoom = Math.min(1.65, width / height / 1.4);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height); render();
     };

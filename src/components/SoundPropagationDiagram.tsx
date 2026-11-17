@@ -99,7 +99,12 @@ export function SoundPropagationDiagram({ language }: { language: Language }) {
   const displacementPath = history.map((sample, i) => `${i ? "L" : "M"} ${px(sample.time)} ${85 - propagationSample(4, sample.time, settings).displacement / .22 * 50}`).join(" ");
   const fallback = <svg viewBox="0 0 600 200" role="img" aria-label={t("振膜、空气疏密和固定观察点", "Diaphragm, air compression and fixed observation point", "振動板、空気の圧縮と固定観測点", "진동판, 공기 압축 및 고정 관측점")}>
     <path d="M70 35 H550 l-10 -6 m10 6 l-10 6" fill="none" stroke="currentColor" />
-    <rect x={44 + displacements[0] * 60} y="65" width="6" height="90" fill="#227a70" />
+    <rect x="7" y="96" width="13" height="28" rx="2" fill="#35433f" />
+    <path d="M47 62 V158" stroke="#35433f" strokeWidth="6" />
+    <g data-testid="speaker-diaphragm" transform={`translate(${displacements[0] * 60} 0)`}>
+      <path d="M46 68 L22 100 V120 L46 152 Z" fill="#227a70" stroke="#35433f" strokeWidth="1.5" />
+      <path d="M22 100 Q35 110 22 120" fill="#35433f" />
+    </g>
     {displacements.map((displacement, i) => [80, 100, 120, 140].map(y => <circle key={`${i}-${y}`} cx={60 + i * 10 + displacement * 60} cy={y} r="2.6" fill={i === 24 ? "#a94d1d" : "#227a70"} />))}
     <line x1="300" x2="300" y1="55" y2="155" stroke="#a94d1d" strokeDasharray="4 4" />
   </svg>;
@@ -121,6 +126,7 @@ export function SoundPropagationDiagram({ language }: { language: Language }) {
     <div className="sound-propagation-air">
       <Suspense fallback={fallback}><AirVolume displacements={displacements} language={language}>{fallback}</AirVolume></Suspense>
     </div>
+    <p className="sound-topic-note">{t("左侧是扬声器：外框和磁体固定，绿色锥形振膜往复推动空气；它不是耳朵接收声音的鼓膜。这只是发声的一种方式，碰撞和气流扰动也能产生声音。图中保留一维平面波近似，不模拟真实喇叭的三维扩散与指向性。", "Left: a loudspeaker with a fixed frame and magnet. Its green cone diaphragm moves back and forth to drive air; it is not the ear's receiving eardrum. This is one way to produce sound; impacts and disturbed airflow can also do so. Propagation remains a 1D plane-wave approximation, not a real speaker's 3D radiation or directivity.", "左はスピーカーです。外枠と磁石は固定され、緑の円錐状振動板が往復して空気を動かします。耳で音を受ける鼓膜とは異なります。これは発音の一例で、衝突や気流の乱れも音を生みます。伝播は一次元平面波の近似で、実機の三次元放射や指向性は再現しません。", "왼쪽은 스피커입니다. 프레임과 자석은 고정되고 녹색 원뿔형 진동판이 왕복하며 공기를 움직입니다. 소리를 받는 귀의 고막과는 다릅니다. 발음 방식의 한 예이며 충돌이나 기류 변화도 소리를 만듭니다. 전파는1차원 평면파 근사로 실제 스피커의3차원 방사나 지향성을 재현하지 않습니다.")}</p>
     <div className="sound-propagation-legend"><span>{t("演示时间", "Demo time", "デモ時間", "데모 시간")}: {time.toFixed(2)}</span><span>Δp / p_ref = {probe.pressure.toFixed(2)}</span></div>
     <p className="sound-topic-note">{t("橙色球点会一路跑到右端吗？它只在原位附近移动；传播的是疏密变化。球点代表含有大量分子的空气小体积，不是分子的随机热运动。橙色框才是固定的测量位置。", "Does the orange dot reach the far end? It moves locally; compression and rarefaction travel. Dots represent parcels containing many molecules, not molecular thermal motion. The orange frame is the fixed measurement location.", "橙色の点は局所的に動き、疎密変化が伝わります。点は多くの分子を含む空気の小体積で、分子の熱運動ではありません。橙色の枠は固定測定位置です。", "주황색 점은 국소적으로 움직이고 압축과 희박이 전달됩니다. 점은 많은 분자를 포함한 공기 부피이며 분자의 열운동이 아닙니다. 주황색 틀은 고정 측정 위치입니다.")}</p>
     <h3>{t("② 固定位置的记录，逐渐画成波形", "② A fixed-location record becomes a waveform", "② 固定位置の記録が波形になる", "② 고정 위치의 기록이 파형이 됩니다")}</h3>

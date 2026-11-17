@@ -73,6 +73,9 @@ it("moves air parcels locally, synchronizes the probe, and pauses", () => {
   });
   const { container } = render(<SoundPropagationDiagram language="en" />);
   const air = container.querySelector(".sound-propagation-air circle")!;
+  const diaphragm = screen.getByTestId("speaker-diaphragm");
+  expect(diaphragm).toHaveAttribute("transform", "translate(0 0)");
+  expect(screen.getByText(/not the ear's receiving eardrum/)).toBeInTheDocument();
   expect(Number(air.getAttribute("cx"))).toBeCloseTo(60);
   fireEvent.click(screen.getByRole("button", { name: "Play animation" }));
   act(() => { vi.advanceTimersByTime(510); });
@@ -80,6 +83,8 @@ it("moves air parcels locally, synchronizes the probe, and pauses", () => {
   expect(time).toBeGreaterThan(.46);
   expect(time).toBeLessThanOrEqual(.51);
   expect(Number(air.getAttribute("cx"))).toBeCloseTo(60 + propagationSample(0, time, { mode: "continuous", amplitude: 1, rate: 1 }).displacement * 60, 2);
+  const sourceMotion = Number(diaphragm.getAttribute("transform")!.slice(10).split(" ")[0]);
+  expect(sourceMotion).toBeCloseTo(Number(air.getAttribute("cx")) - 60, 5);
   const markers = container.querySelectorAll(".sound-propagation-signals circle");
   // The probe has not been reached at t=.5, so both records are still zero.
   expect(markers[0].getAttribute("cy")).toBe("85");

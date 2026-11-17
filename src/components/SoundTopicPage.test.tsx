@@ -23,6 +23,7 @@ it("keeps physical sound concepts here and links to waveform reading", () => {
   expect(screen.getByText(/固定振幅不保证主观上一样响/)).toBeInTheDocument();
   expect(screen.getByText(/不表示绝对气压变成负数/)).toBeInTheDocument();
   expect(container.querySelector(".sound-propagation")).toBeInTheDocument();
+  expect(container.querySelector("video")).not.toBeInTheDocument();
   expect(container.querySelectorAll(".sound-composition")).toHaveLength(1);
   expect(screen.queryByTestId("sound-composition-sum")).not.toBeInTheDocument();
   expect(screen.queryByTestId("sound-composition-spectrum")).not.toBeInTheDocument();
