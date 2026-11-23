@@ -11137,8 +11137,10 @@ body:has(.home-intro) {
 .welcome-page { color: #17211f; letter-spacing: 0; }
 .welcome-page > main { max-width: none; width: 100%; margin: 0; padding: 0; }
 .welcome-header { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; padding: 24px 5%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.welcome-header-actions { display: flex; flex-shrink: 0; align-items: center; gap: 12px; }
 .welcome-brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
-.welcome-header .language-toggle, .welcome-motion button { color: #245c50; background: #e5eeea; border: 1px solid #9fb8ae; border-radius: 4px; cursor: pointer; }
+.welcome-brand svg { flex-shrink: 0; }
+.welcome-header .language-toggle, .site-music button { color: #245c50; background: #e5eeea; border: 1px solid #9fb8ae; border-radius: 4px; cursor: pointer; }
 .welcome-header button { padding: 8px 12px; }
 .welcome-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 640px; height: calc(100svh - 48px); display: flex; align-items: center; }
 .welcome-listener { position: absolute; inset: 32px 0 auto; width: 100%; height: 100%; object-fit: cover; object-position: center top; scale: .95; transform-origin: right bottom; z-index: -1; }
@@ -11171,24 +11173,15 @@ body:has(.home-intro) {
 .welcome-enter:hover { background: #19483e; transform: translateY(-2px); }
 .welcome-enter:active { transform: translateY(1px); }
 .welcome-page :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-.welcome-motion { position: absolute; bottom: 32px; right: 5%; display: flex; align-items: center; gap: 24px; }
-.welcome-motion button { display: grid; place-items: center; width: 40px; height: 40px; }
+.site-music button { display: grid; place-items: center; width: 40px; height: 40px; }
 .welcome-music, .welcome-music label { display: flex; align-items: center; gap: 8px; }
 .welcome-music input { width: 72px; accent-color: #245c50; }
 .welcome-music-wave { width: 80px; height: 40px; display: block; }
-.welcome-motion.site-music { position: fixed; right: 16px; bottom: 16px; z-index: 50; padding: 8px; border: 1px solid #b9ccc3; border-radius: 4px; background: #f0f6f2; }
-body:has(.welcome-page) .welcome-motion.site-music {
-  top: 104px;
-  right: 5%;
-  bottom: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-body:has(.welcome-page) .site-music button { background: transparent; border-color: transparent; }
-body:has(.welcome-page) .site-music button:hover { background: rgba(36, 92, 80, .08); }
-body:has(.welcome-page) .site-music :is([role="alert"], .welcome-music-notice) { top: 48px; bottom: auto; }
+.site-music { position: fixed; right: 16px; bottom: 16px; z-index: 50; padding: 8px; border: 1px solid #b9ccc3; border-radius: 4px; background: #f0f6f2; }
+.welcome-header .site-music { position: static; padding: 0; border: 0; background: transparent; }
+.welcome-header .site-music button { background: transparent; border-color: transparent; }
+.welcome-header .site-music button:hover { background: rgba(36, 92, 80, .08); }
+.welcome-header .site-music :is([role="alert"], .welcome-music-notice) { top: 48px; bottom: auto; }
 .site-music button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .welcome-page { padding-bottom: 80px; }
 body:has(.app-shell) .site-header { padding-right: 76px; }
@@ -11203,7 +11196,7 @@ body:has(.app-shell) .site-music :is([role="alert"], .welcome-music-notice) { bo
 .welcome-music-notice { position: absolute; bottom: 48px; right: 0; width: 220px; font-size: 14px; color: #245c50; background: #f5f2eb; padding: 8px; }
 .welcome-music [role="alert"] { position: absolute; bottom: 48px; right: 0; width: 200px; background: #f5f2eb; padding: 8px; color: #822b29; font-size: 14px; }
 .welcome-music button:disabled { opacity: .5; cursor: wait; }
-.welcome-motion button:hover, .welcome-header .language-toggle:hover { background: #d2e3da; }
+.site-music button:hover, .welcome-header .language-toggle:hover { background: #d2e3da; }
 .welcome-equalizer { display: flex; align-items: center; gap: 4px; height: 48px; }
 .welcome-equalizer i { width: 3px; background: #245c50; border-radius: 2px; }
 .welcome-footer { min-height: 80px; padding: 24px 5%; color: #52635d; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 24px; }
@@ -11214,6 +11207,7 @@ body:has(.app-shell) .site-music :is([role="alert"], .welcome-music-notice) { bo
 }
 @media (max-width: 700px) {
   .welcome-header { padding: 16px 24px; }
+  .welcome-header-actions { position: relative; gap: 8px; }
   .welcome-brand { font-size: 12px; gap: 8px; }
   .welcome-hero { height: auto; min-height: calc(100svh - 48px); padding-top: clamp(164px, 30svh, 280px); align-items: end; }
   .welcome-listener { top: 64px; height: clamp(240px, 48svh, 420px); object-position: 78% top; transform-origin: center bottom; }
@@ -11224,19 +11218,23 @@ body:has(.app-shell) .site-music :is([role="alert"], .welcome-music-notice) { bo
   .welcome-greeting { font-size: 16px; line-height: 24px; margin-bottom: 12px; }
   .welcome-message { font-size: 16px; line-height: 24px; margin-bottom: 20px; max-width: 340px; }
   .welcome-enter { padding: 12px 16px; }
-  .welcome-motion { bottom: 16px; right: 24px; gap: 16px; }
-  body:has(.welcome-page) .welcome-motion.site-music { top: 64px; }
-  body:has(.welcome-page) .welcome-music-notice { display: none; }
+  .welcome-header .welcome-music { position: static; }
+  .welcome-header .site-music label { display: none; position: absolute; top: 40px; right: 0; padding: 8px; border: 1px solid #b9ccc3; border-radius: 4px; background: #f0f6f2; }
+  .welcome-header .site-music:is(:hover, :focus-within) label { display: flex; }
+  .welcome-header .site-music :is([role="alert"], .welcome-music-notice) { top: 88px; }
+  .welcome-header .welcome-music-wave { width: 48px; height: 24px; }
   .welcome-equalizer { height: 32px; }
   .welcome-equalizer i { max-height: 30px; }
   .welcome-footer { padding: 24px; flex-direction: column; gap: 4px; }
+}
+@media (max-width: 400px) {
+  .welcome-header .welcome-music-wave { display: none; }
 }
 @media (max-width: 360px) {
   .welcome-hero { padding-top: 220px; }
   .welcome-listener { height: 180px; }
   .welcome-copy { padding: 16px; }
   .welcome-page:lang(en) .welcome-copy h1 { font-size: 28px; line-height: 34px; }
-  .welcome-motion { right: 16px; gap: 12px; }
   .welcome-equalizer { gap: 2px; }
   .welcome-header { padding-inline: 16px; }
   .welcome-brand { font-size: 11px; }

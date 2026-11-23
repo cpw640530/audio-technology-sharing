@@ -3,7 +3,8 @@ import { ReadingMemoryProvider, ReadingShelf, useReadingMemory } from "./compone
 import { LabSession } from "./hooks/useLabState";
 import { RelatedTopics } from "./components/RelatedTopics";
 import { KnowledgeNavigationContext } from "./components/KnowledgeNavigation";
-import { LanguageContext, languageNames, text } from "./content/language";
+import { LanguageContext, LanguageSelect, languageNames, text } from "./content/language";
+import { Headphones } from "lucide-react";
 import { LearningPaths } from "./components/LearningPaths";
 import { WelcomePage } from "./components/WelcomePage";
 import { WelcomeMusic } from "./components/WelcomeMusic";
@@ -111,7 +112,6 @@ function topicMatchesSearch(topic: DisplayTopic, query: string): boolean {
 }
 
 export default function App() {
-  const [autoplayMusic] = useState(() => ["", "#welcome"].includes(window.location.hash));
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
   function selectLanguage(next: Language) {
     setLanguage(next);
@@ -122,15 +122,14 @@ export default function App() {
   }, [language]);
   return <LanguageContext.Provider value={selectLanguage}><ReadingMemoryProvider>
     <AppContent language={language} />
-    <aside className="welcome-motion site-music" aria-label={text(language, "背景音乐", "Background music", "BGM", "배경 음악")}>
-      <WelcomeMusic language={language} autoplay={autoplayMusic} />
-    </aside>
   </ReadingMemoryProvider></LanguageContext.Provider>;
 }
 
 function AppContent({ language }: { language: Language }) {
   const readingMemory = useReadingMemory();
   const { route, navigate } = useHashRoute();
+  const isWelcome = route.kind === "welcome";
+  const [autoplayMusic] = useState(isWelcome);
   const entry = "entry" in route ? route.entry : undefined;
   const activeView: TopicView = route.kind === "topic" ? route.entry.articleView
     : route.kind === "lab" ? route.entry.labView! : "knowledge";
@@ -908,5 +907,16 @@ function AppContent({ language }: { language: Language }) {
     </div>
   );
   }
-  return <KnowledgeNavigationContext.Provider value={{ current: currentTopicKey, labTopic: route.kind === "lab" ? route.entry.key : undefined, onOpen: openTopic }}><RouteBoundary key={window.location.hash} language={language}><Suspense fallback={<p className="route-loading" role="status">{text(language, "正在加载内容…", "Loading content…", "読み込み中…", "콘텐츠 로딩 중…")}</p>}>{route.kind === "lab" && readingMemory ? <LabSession key={route.entry.key} topic={route.entry.key} onError={readingMemory.reportError}>{renderView()}</LabSession> : renderView()}</Suspense></RouteBoundary></KnowledgeNavigationContext.Provider>;
+  return <>
+    <div className={isWelcome ? "welcome-header" : undefined} role={isWelcome ? "banner" : undefined}>
+      {isWelcome && <span className="welcome-brand"><Headphones size={22} aria-hidden="true" />Audio Technology Sharing</span>}
+      <div className={isWelcome ? "welcome-header-actions" : undefined}>
+        <aside className="site-music" aria-label={text(language, "背景音乐", "Background music", "BGM", "배경 음악")}>
+          <WelcomeMusic language={language} autoplay={autoplayMusic} />
+        </aside>
+        {isWelcome && <LanguageSelect language={language} />}
+      </div>
+    </div>
+    <KnowledgeNavigationContext.Provider value={{ current: currentTopicKey, labTopic: route.kind === "lab" ? route.entry.key : undefined, onOpen: openTopic }}><RouteBoundary key={window.location.hash} language={language}><Suspense fallback={<p className="route-loading" role="status">{text(language, "正在加载内容…", "Loading content…", "読み込み中…", "콘텐츠 로딩 중…")}</p>}>{route.kind === "lab" && readingMemory ? <LabSession key={route.entry.key} topic={route.entry.key} onError={readingMemory.reportError}>{renderView()}</LabSession> : renderView()}</Suspense></RouteBoundary></KnowledgeNavigationContext.Provider>
+  </>;
 }

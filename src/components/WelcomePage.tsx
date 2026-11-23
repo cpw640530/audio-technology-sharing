@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Headphones, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { interfaceCopy, type Language } from "../content/knowledge";
-import { LanguageSelect, text } from "../content/language";
+import { text } from "../content/language";
 
 export function WelcomePage({ language }: {
   language: Language;
@@ -25,10 +25,6 @@ export function WelcomePage({ language }: {
 
   return (
     <div className="welcome-page" lang={language}>
-      <header className="welcome-header">
-        <span className="welcome-brand"><Headphones size={22} aria-hidden="true" />Audio Technology Sharing</span>
-        <LanguageSelect language={language} />
-      </header>
       <main>
         <section className="welcome-hero" aria-labelledby="welcome-title" ref={hero} data-motion-paused={paused || !visible}>
           <picture>

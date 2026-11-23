@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import App from "../App";
 import { interfaceCopy } from "../content/knowledge";
@@ -60,9 +60,10 @@ it.each(["zh", "en"] as const)("opens the welcome page and preserves library nav
   expect(container.querySelector("source[type='image/webp']")).toHaveAttribute("srcset", expect.stringContaining("welcome-listener-mobile.webp 768w"));
   expect(container.querySelector("source[type='image/webp']")).toHaveAttribute("srcset", expect.stringContaining("welcome-listener-light.webp 1536w"));
   expect(container.querySelector("source[type='image/webp']")).toHaveAttribute("sizes", "100vw");
-  expect(container.querySelectorAll(".welcome-motion button")).toHaveLength(1);
+  const header = within(screen.getByRole("banner"));
   const music = container.querySelector(".welcome-music");
-  expect(screen.getByRole("button", { name: language === "zh" ? "播放背景音乐" : "Play background music" })).toBeInTheDocument();
+  expect(header.getByRole("button", { name: language === "zh" ? "播放背景音乐" : "Play background music" })).toBeInTheDocument();
+  expect(header.getByRole("combobox", { name: /Language/ })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: language === "zh" ? "进入知识库" : "Explore audio knowledge" })).toHaveAttribute("href", "#top");
   window.history.replaceState(null, "", "#top");
   fireEvent(window, new HashChangeEvent("hashchange"));
