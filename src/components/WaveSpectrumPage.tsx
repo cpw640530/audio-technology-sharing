@@ -5,6 +5,7 @@ import { text } from "../content/language";
 import { signalExamples, waveSpectrumSections, waveSpectrumTopic as topic } from "../content/waveSpectrum";
 import { TopicReadingLayout } from "./TopicReadingLayout";
 import { TopicPager } from "./TopicPager";
+import { SoundSpectrumFilm } from "./SoundSpectrumFilm";
 import { WaveSpectrumExample } from "./WaveSpectrumExample";
 
 export function WaveSpectrumPage({ language, onBack, onOpenLab, onPrevious, onNext, relatedTopics }: {
@@ -27,6 +28,7 @@ export function WaveSpectrumPage({ language, onBack, onOpenLab, onPrevious, onNe
           <p>{topic.detail.lab!.description[language]}</p>
           <button className="diagram-open-button" onClick={onOpenLab}>{topic.detail.lab!.buttonLabel[language]}</button>
         </div>
+        <SoundSpectrumFilm language={language} />
       </section>
       {waveSpectrumSections.map((section, index) => <section className="sound-topic-section" key={section.title.en}>
         <h2>{section.title[language]}</h2>
@@ -56,6 +58,10 @@ export function WaveSpectrumPage({ language, onBack, onOpenLab, onPrevious, onNe
         <ul>{topic.detail.keyConcepts.map(item => <li key={item.en}>{item[language]}</li>)}</ul>
         <p className="sound-topic-note">{topic.detail.contentDirection[language]}</p>
         <p><a href="https://www.dspguide.com/ch8.htm" target="_blank" rel="noreferrer">DSP Guide · Chapter 8</a> · <a href="https://www.w3.org/TR/webaudio/#PeriodicWave" target="_blank" rel="noreferrer">Web Audio · PeriodicWave</a></p>
+      </section>
+      <section className="sound-topic-section">
+        <h2>{text(language, "从读图到数字表示", "From plots to digital representation", "図を読むことからデジタル表現へ", "그래프 읽기에서 디지털 표현으로")}</h2>
+        <p>{text(language, "本篇的结论是：波形看时间轴上的瞬时值，频谱看频率成分及其强弱，时频图看这些成分如何随时间变化；幅度谱单独不能恢复完整波形，因为相位仍然重要。未解的具体问题是：这些连续的时间和幅度变化，怎样变成可存储、可处理并能由 DAC 重建的离散 PCM？", "The conclusion is: a waveform shows instantaneous values over time, a spectrum shows frequency components and their strength, and a spectrogram shows how those components change over time. Magnitude alone cannot recover the full waveform because phase still matters. The unresolved question is how continuous time and amplitude become discrete PCM that a computer can store, process, and send to a DAC for reconstruction.", "この章の結論は、波形が時間軸上の瞬時値、スペクトルが周波数成分と強さ、スペクトログラムが成分の時間変化を示すということです。振幅だけでは位相が残るため元の波形全体を復元できません。未解決の問いは、連続した時間と振幅の変化を、計算機が保存・処理し、DACで再構成できる離散PCMにどう変えるかです。", "이 글의 결론은 파형은 시간축의 순간값을, 스펙트럼은 주파수 성분과 세기를, 스펙트로그램은 그 성분이 시간에 따라 어떻게 변하는지를 보여준다는 것입니다. 진폭만으로는 위상이 남아 전체 파형을 복원할 수 없습니다. 아직 남은 질문은 연속적인 시간과 진폭 변화를 컴퓨터가 저장·처리하고 DAC로 복원할 수 있는 이산 PCM으로 어떻게 바꾸는가입니다.")}</p>
       </section>
     </TopicReadingLayout>
     {relatedTopics}

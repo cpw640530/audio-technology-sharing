@@ -1,0 +1,241 @@
+.wave-spectrum-preset-links {
+  margin: 0;
+}
+
+.wave-spectrum-preset-links a {
+  align-items: center;
+  background: #e8efea;
+  border: 1px solid #a7bdb2;
+  border-radius: 4px;
+  color: #234c43;
+  display: inline-flex;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.wave-spectrum-preset-links a:hover {
+  background: #dce9e2;
+}
+
+.wave-spectrum-preset-links a:focus-visible {
+  outline: 2px solid #245e51;
+  outline-offset: 2px;
+}
+
+.wave-spectrum-preset-links svg {
+  flex: 0 0 auto;
+}
+
+.wave-spectrum-two-tone-workbench {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wave-spectrum-lab .wave-spectrum-two-tone-workbench > section {
+  padding: 10px;
+}
+
+.wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-waveform-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-spectrum-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-controls-panel {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel .lab-control,
+.wave-spectrum-two-tone-workbench .wave-spectrum-fixed-note {
+  grid-column: 1 / -1;
+}
+
+.wave-spectrum-fixed-note {
+  color: #c5d8d2;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.wave-spectrum-waveform-plot {
+  margin: 0;
+}
+
+.wave-spectrum-waveform-plot svg {
+  aspect-ratio: 420 / 150;
+  display: block;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.wave-spectrum-waveform-plot svg text {
+  fill: #dcece8;
+  font-size: 14px;
+}
+
+.wave-spectrum-waveform-plot svg line {
+  stroke: #55716b;
+  stroke-width: 1;
+}
+
+.wave-spectrum-sum-path {
+  fill: none;
+  stroke: #7ee7d8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.wave-spectrum-waveform-plot figcaption {
+  color: #c5d8d2;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+.wave-spectrum-two-tone-workbench .wave-spectrum-spectrum-panel .wave-spectrum-caption {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-waveform-panel,
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-spectrum-panel,
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-controls-panel {
+    grid-column: 1;
+  }
+
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-waveform-panel { grid-row: 1; }
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-spectrum-panel { grid-row: 2; }
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > .wave-spectrum-controls-panel { grid-row: 3; }
+
+  .wave-spectrum-two-tone-workbench h2 {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .wave-spectrum-lab .wave-spectrum-two-tone-workbench > section {
+    padding: 8px;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-plot {
+    margin-bottom: 6px;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-plot figcaption,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-waveform-plot figcaption,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-caption {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-plot svg text,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-waveform-plot svg text {
+    font-size: 16px;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-values {
+    font-size: 11px;
+    margin: 6px 0;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel h2,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel > .wave-spectrum-commands,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel > .wave-spectrum-caption,
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel > [role="alert"] {
+    grid-column: 1 / -1;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel .lab-control {
+    font-size: 11px;
+    gap: 4px;
+    padding: 4px 0;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel .lab-control > span {
+    display: block;
+    line-height: 1.25;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel .lab-control strong {
+    display: block;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 4px;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-commands button {
+    flex: 1 1 112px;
+    font-size: 12px;
+    min-height: 36px;
+    padding-inline: 8px;
+    white-space: normal;
+  }
+
+  .wave-spectrum-two-tone-workbench .wave-spectrum-controls-panel > .wave-spectrum-caption {
+    margin: 0;
+  }
+
+  .wave-spectrum-two-tone-lab {
+    gap: 8px;
+    padding: 10px 8px 16px;
+  }
+
+  .wave-spectrum-two-tone-lab .sound-lab-hero {
+    gap: 6px;
+  }
+
+  .wave-spectrum-two-tone-lab .sound-lab-hero h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 2px 0;
+  }
+
+  .wave-spectrum-two-tone-lab .sound-lab-hero > p {
+    display: none;
+  }
+
+  .wave-spectrum-two-tone-lab .sound-lab-back-actions {
+    gap: 4px 6px;
+  }
+
+  .wave-spectrum-two-tone-lab .sound-lab-back {
+    font-size: 11px;
+    min-height: 32px;
+    padding-inline: 8px;
+  }
+
+  .wave-spectrum-two-tone-lab .wave-spectrum-preset-links a {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 5px 8px;
+  }
+}

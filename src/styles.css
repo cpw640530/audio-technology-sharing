@@ -1413,6 +1413,41 @@ body.details-open {
   max-width: 100%;
 }
 
+.sound-wave-lab .topic-learning-lab,
+.sound-wave-lab .content-credibility-lab {
+  width: 100%;
+  margin: 0;
+}
+
+.sound-wave-frequency .sound-lab-derived {
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sound-wave-share { grid-column: 1; min-width: 0; }
+.sound-wave-share input { display: block; width: 100%; margin-top: 4px; }
+.sound-spectrum-film { margin-block: 16px 0; border-block-start: 1px solid #b8cbc3; padding-block: 8px; }
+.sound-spectrum-film summary { cursor: pointer; padding-block: 6px; font-weight: 650; }
+.sound-spectrum-film small { display: inline-block; margin-inline-start: 8px; font-weight: 400; }
+.sound-spectrum-film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #17211f; }
+.sound-spectrum-film a { display: inline-block; color: #245e51; padding-block: 10px; text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .sound-wave-lab.sound-lab-page { gap: 12px; padding-block-start: 12px; }
+  .sound-wave-lab .sound-lab-hero { gap: 10px; }
+  .sound-wave-lab .sound-lab-back-actions { gap: 6px; }
+  .sound-wave-lab .sound-lab-back { width: auto; min-height: 40px; padding-inline: 10px; }
+  .sound-wave-lab .sound-lab-hero h1 { font-size: 26px; margin: 4px 0 8px; }
+  .sound-wave-lab .section-kicker { display: none; }
+  .sound-wave-lab .topic-learning-lab { display: block; }
+  .sound-wave-lab .topic-learning-lab p { display: inline; font-size: 14px; margin-inline-start: 8px; }
+  .sound-wave-lab .sound-lab-workbench { padding: 12px; }
+  .sound-wave-lab .sound-lab-visual { gap: 8px; }
+  .sound-wave-lab .sound-lab-formula { display: contents; }
+  .sound-wave-lab .sound-lab-formula code { order: 1; }
+  .sound-wave-lab .sound-lab-comparison { order: 2; }
+  .sound-wave-frequency input[type="range"] { margin: 0; min-height: 32px; }
+}
+
 .lab-diagram-bg {
   fill: rgba(255, 255, 255, 0.055);
 }
@@ -11535,6 +11570,9 @@ body:has(.app-shell) .site-music :is([role="alert"], .welcome-music-notice) { bo
 .reading-shelf { padding: 18px 0; margin: 0 0 24px; border-block: 1px solid #b8cbc3; min-width: 0; color: #203e36; }
 .reading-shelf-header, .reading-tabs, .reading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .reading-shelf-header { justify-content: space-between; }
+.reading-start h2 { font-size: 1.15rem; line-height: 1.35; margin: 0; }
+.reading-start p { margin: 6px 0 2px; line-height: 1.6; }
+.reading-start a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #245e51; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .reading-tabs button, .reading-icon-button, .reading-clear-confirm button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 7px 10px; border: 1px solid transparent; border-radius: 5px; color: #245e51; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
 .reading-tabs button[aria-pressed="true"], .reading-icon-button[aria-pressed="true"] { background: #e4eeea; border-color: #96b6a8; color: #1c5145; }
 .reading-tabs button:hover, .reading-icon-button:hover, .reading-clear-confirm button:hover { background: #edf3ef; }

@@ -59,7 +59,10 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
   },
   "wave-spectrum": {
     updatedAt: "2026-11-12", sources: [refs.fourier, refs.webAudio],
-    methods: [{ kind: "calculation", scope: l("正弦分量叠加与对应频率、幅度。", "Sine summation and component frequency/amplitude.", "正弦成分の加算と周波数・振幅。", "정현파 합산과 성분 주파수·진폭.") }],
+    methods: [
+      { kind: "calculation", scope: l("浏览器按已知频率和峰值振幅逐点线性相加，并由同一组系数计算理想幅度线谱与 RMS；影片预设从 220/440 Hz、0.12/0.06 开始，纵轴固定为 0–0.30。", "The browser adds known-frequency sine samples point by point and derives the ideal amplitude lines and RMS from the same coefficients; the film preset starts at 220/440 Hz with 0.12/0.06 amplitudes on a fixed 0–0.30 vertical scale.", "ブラウザーは既知の周波数とピーク振幅の正弦波を時刻ごとに線形加算し、同じ係数から理想振幅線スペクトルと RMS を計算します。動画プリセットは 220/440 Hz、振幅 0.12/0.06、縦軸 0–0.30 固定で始まります。", "브라우저는 알려진 주파수와 피크 진폭의 정현파를 시점별로 선형 합산하고 같은 계수로 이상적 진폭 선 스펙트럼과 RMS를 계산합니다. 영상 프리셋은 220/440 Hz, 진폭 0.12/0.06, 세로축 0–0.30 고정으로 시작합니다.") },
+      { kind: "simulation", scope: l("试听用同一组合成系数驱动 Web Audio 周期波，不是麦克风录音、FFT 测量或校准声压。", "Playback uses the same coefficients to drive a Web Audio periodic wave; it is not a microphone recording, FFT measurement, or calibrated sound-pressure reading.", "試聴は同じ合成係数で Web Audio の周期波を駆動します。マイク録音、FFT 測定、校正済み音圧の読み取りではありません。", "재생은 같은 합성 계수로 Web Audio 주기 파형을 구동하며 마이크 녹음, FFT 측정 또는 교정된 음압 측정이 아닙니다.") }
+    ],
     assumptions: l("输入由已知正弦分量构造；分量线谱不是任意录音的 FFT，也不是随时间变化的 STFT 能量图。", "Inputs are known sine components; their line spectrum is not an FFT of arbitrary recordings or an STFT energy map.", "入力は既知の正弦成分です。線スペクトルは任意録音の FFT や STFT エネルギー図ではありません。", "입력은 알려진 정현파 성분이며 선 스펙트럼은 임의 녹음의 FFT나 STFT 에너지 맵이 아닙니다.")
   },
   "sampling-quantization": {

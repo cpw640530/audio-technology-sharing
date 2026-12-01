@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { parseSiteRoute } from "../content/topicRoutes";
 
 export function useHashRoute() {
@@ -19,5 +19,6 @@ export function useHashRoute() {
     if (window.location.hash !== next) window.history.pushState(null, "", next);
     setHash(next);
   }
-  return { route: parseSiteRoute(hash), navigate };
+  const route = useMemo(() => parseSiteRoute(hash), [hash]);
+  return { route, navigate };
 }

@@ -35,6 +35,8 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          VITE_SOUND_SPECTRUM_VIDEO_URL: ${{ vars.VITE_SOUND_SPECTRUM_VIDEO_URL }}
         run: npm run build
 
       - name: Upload Pages artifact

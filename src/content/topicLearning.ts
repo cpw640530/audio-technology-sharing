@@ -18,7 +18,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     prerequisiteNote: l("无需预备知识，从一次振动开始。", "No prior knowledge needed: start with a vibration.", "予備知識は不要です。一つの振動から始めます。", "사전 지식 없이 하나의 진동에서 시작합니다."),
     question: l("声音怎样产生、传播，又怎样用频率和振幅描述？", "How is sound produced, propagated, and described by frequency and amplitude?", "音はどう生まれて伝わり、周波数と振幅でどう表されるのでしょうか。", "소리는 어떻게 발생하고 전달되며 주파수와 진폭으로 표현될까요?"),
     next: "wave-spectrum",
-    transition: l("理解一次振动后，再看复杂声音里同时有哪些频率。", "After one vibration, explore the frequencies present together in a complex sound.", "一つの振動の次に、複雑な音に含まれる周波数を見ます。", "하나의 진동 다음에는 복합음에 함께 존재하는 주파수를 살펴봅니다."),
+    transition: l("已经用频率、振幅和相位描述单个振动后，还要解释多个成分怎样叠加成复杂声音，因此下一篇把时间波形与频谱对应起来。", "After describing one vibration with frequency, amplitude, and phase, explain how several components form a complex sound; the next guide connects its time waveform with its spectrum.", "一つの振動を周波数・振幅・位相で表したら、複数の成分が複雑な音になる仕組みを説明するため、次の記事で時間波形とスペクトルを結び付けます。", "하나의 진동을 주파수, 진폭과 위상으로 설명한 뒤 여러 성분이 복합음을 만드는 방식을 이해하기 위해 다음 글에서 시간 파형과 스펙트럼을 연결합니다."),
     labTask: l("分别改变频率和振幅，对照周期和高度；相位改变波形起点，不等于纯音变响。", "Change frequency and amplitude separately to compare period and height; phase shifts the starting point, not a pure tone's level.", "周波数と振幅を別々に変え、周期と高さを比較します。位相は開始位置を変え、純音の音量を変えません。", "주파수와 진폭을 따로 바꿔 주기와 높이를 비교합니다. 위상은 시작 위치를 바꾸며 순음의 음량을 바꾸지 않습니다.")
   },
   "wave-spectrum": {
@@ -26,7 +26,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     prerequisiteNote: l("先认识频率、振幅和相位。", "Start with frequency, amplitude, and phase.", "周波数・振幅・位相を先に確認します。", "주파수, 진폭, 위상을 먼저 이해합니다."),
     question: l("同一个声音，波形、频谱和时频图分别告诉我们什么？", "What do waveform, spectrum, and spectrogram reveal about the same sound?", "同じ音の波形・スペクトル・時間周波数図は何を示すのでしょうか。", "같은 소리의 파형, 스펙트럼, 스펙트로그램은 각각 무엇을 보여 줄까요?"),
     next: "sampling-quantization",
-    transition: l("会读连续波形后，再看计算机怎样把它存成离散数值。", "Once you can read a continuous waveform, see how a computer stores it as discrete values.", "連続波形を読めたら、計算機が離散値として保存する方法へ進みます。", "연속 파형을 읽은 뒤 컴퓨터가 이를 이산 값으로 저장하는 방법을 봅니다."),
+    transition: l("波形、频谱和时频图已经说明声音的时间与频率结构；要让计算机保存和处理这份连续信号，下一篇把它转换为离散样本、量化等级和 PCM 码值。", "Waveforms, spectra, and spectrograms show a sound's time and frequency structure; to store and process that continuous signal, the next guide converts it into discrete samples, quantization levels, and PCM codes.", "波形・スペクトル・スペクトログラムで音の時間・周波数構造を読めたら、連続信号を計算機で保存・処理するために、次の記事で離散サンプル・量子化段階・PCM値へ変換します。", "파형, 스펙트럼과 스펙트로그램으로 소리의 시간·주파수 구조를 읽은 뒤 이 연속 신호를 컴퓨터가 저장하고 처리하도록 다음 글에서 이산 샘플, 양자화 레벨과 PCM 값으로 변환합니다."),
     labTask: l("改变一个分量的振幅或相位，对照合成波形与幅度谱，区分形状变化和频率成分变化。", "Change one component's amplitude or phase; compare the sum and magnitude spectrum to distinguish shape from frequency content.", "一成分の振幅や位相を変え、合成波形と振幅スペクトルで形と成分の違いを比べます。", "한 성분의 진폭이나 위상을 바꿔 합성 파형과 크기 스펙트럼에서 모양과 주파수 성분의 차이를 비교합니다.")
   },
   "sampling-quantization": {
@@ -34,7 +34,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     prerequisiteNote: l("先分清时间轴上的变化与频率成分。", "Distinguish changes over time from frequency components.", "時間変化と周波数成分を区別します。", "시간 변화와 주파수 성분을 구분합니다."),
     question: l("采样、量化和 PCM 编码各解决什么，DAC 又如何重建模拟信号？", "What do sampling, quantization, and PCM encoding each do, and how does a DAC reconstruct an analog signal?", "標本化・量子化・PCM 符号化の役割と DAC の再構成とは何でしょうか。", "샘플링, 양자화, PCM 인코딩의 역할은 무엇이며 DAC는 아날로그 신호를 어떻게 복원할까요?"),
     next: "audio-units",
-    transition: l("得到 PCM 后，需要分清数字电平、电压与声压各自的参考基准。", "With PCM established, distinguish the reference levels for digital amplitude, voltage, and sound pressure.", "PCM の次に、デジタルレベル・電圧・音圧の基準を区別します。", "PCM을 이해한 뒤 디지털 레벨, 전압, 음압의 기준을 구분합니다."),
+    transition: l("PCM 已经给出离散码值，但码值还不是电压或声压；下一篇补上数字电平、模拟电压和声压各自的参考基准与校准条件。", "PCM gives discrete codes, but a code is not voltage or sound pressure; the next guide adds the references and calibration conditions for digital level, analog voltage, and SPL.", "PCMは離散的な符号値を与えますが、符号値は電圧や音圧ではありません。次の記事でデジタルレベル・アナログ電圧・音圧の基準と校正条件を確認します。", "PCM은 이산 코드 값을 주지만 코드 값은 전압이나 음압이 아닙니다. 다음 글에서 디지털 레벨, 아날로그 전압과 음압의 기준 및 교정 조건을 확인합니다."),
     labTask: l("分别改变输入频率、采样点数和位深，追踪采样点、量化阶梯、PCM 码值；再切到 DAC 看重建。", "Vary input frequency, sample count, and bit depth separately; trace samples, quantized steps, and PCM codes, then switch to DAC reconstruction.", "入力周波数・標本数・ビット深度を別々に変え、標本点・量子化段・PCM 値を追い、DAC 再構成へ切り替えます。", "입력 주파수, 샘플 수, 비트 깊이를 따로 바꾸며 샘플, 양자화 단계, PCM 값을 추적한 뒤 DAC 복원을 봅니다.")
   },
   "audio-units": {
@@ -42,7 +42,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     prerequisiteNote: l("先理解 PCM 数值和满刻度。", "Understand PCM values and full scale first.", "PCM 値とフルスケールを確認します。", "PCM 값과 풀 스케일을 먼저 이해합니다."),
     question: l("dB 的参考量是什么，哪些单位能直接换算，哪些必须先标定？", "What does each dB reference mean, and which conversions require calibration?", "各 dB の基準は何で、どの換算に校正が必要でしょうか。", "각 dB의 기준은 무엇이며 어떤 환산에 교정이 필요할까요?"),
     next: "listening-metrics",
-    transition: l("分清单位后，再判断信噪比、响度和失真读数能解释哪些听感。", "With units clear, examine what SNR, loudness, and distortion measurements tell us about perception.", "単位の次に、SNR・ラウドネス・歪みの値と聴感の関係を見ます。", "단위 다음에는 SNR, 라우드니스, 왜곡 수치와 청감의 관계를 봅니다."),
+    transition: l("参考量和校准边界明确后，下一篇再把 SNR、响度、频响和失真读数接回具体听感，判断一个数字能说明什么、不能说明什么。", "Once references and calibration limits are clear, the next guide connects SNR, loudness, response, and distortion readings to specific perceptions and their limits.", "基準値と校正の範囲を確認したら、次の記事でSNR・ラウドネス・周波数特性・歪みの値を具体的な聴感へ結び付け、数値で分かることと分からないことを判断します。", "기준과 교정의 범위를 확인한 뒤 다음 글에서 SNR, 음량, 주파수 응답과 왜곡 수치를 구체적인 청감에 연결해 숫자로 알 수 있는 것과 없는 것을 판단합니다."),
     labTask: l("输入电平和距离，核对换算前提；比较倍距衰减，避免把 dBFS 直接当成 dBSPL。", "Enter level and distance, check conversion assumptions, and compare distance doubling without treating dBFS as dBSPL.", "レベルと距離を入力し換算条件を確認します。距離倍増の減衰を比較し、dBFS と dBSPL を混同しません。", "레벨과 거리를 입력해 환산 조건과 거리 두 배의 감쇠를 확인하고 dBFS를 dBSPL로 간주하지 않습니다.")
   },
   "listening-metrics": {

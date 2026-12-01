@@ -2,8 +2,11 @@ import { traditional } from "../content/traditional";
 import { text } from "../content/language";
 import { useLabState } from "../hooks/useLabState";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, Link2, Pause, Play, RotateCcw } from "lucide-react";
+import { topicHref } from "../content/topicRoutes";
 import type { Language } from "../content/knowledge";
+import { ContentCredibility } from "./ContentCredibility";
+import { TopicLearningGuide } from "./TopicLearningGuide";
 
 type WaveformType = "sine" | "square" | "triangle";
 
@@ -84,6 +87,28 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
     (value): value is boolean => typeof value === "boolean"
   );
   const [isPlaying, setIsPlaying] = useState(false);
+  const [shareResult, setShareResult] = useState<{ href: string; copied: boolean } | null>(null);
+  const manualLink = useRef<HTMLInputElement>(null);
+  const shareLabel = text(language, "复制实验链接", "Copy experiment link", "実験リンクをコピー", "실험 링크 복사");
+  const link = new URL(window.location.pathname, window.location.origin);
+  link.hash = topicHref("sound-wave", "lab") + "?" + new URLSearchParams({
+    waveform, frequency: String(frequency), amplitude: String(amplitude), phase: String(phase), compare: compare ? "1" : "0"
+  });
+  const shareFeedback = shareResult?.href === link.href ? shareResult : null;
+  async function copyExperiment() {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      setShareResult({ href: link.href, copied: true });
+    } catch {
+      setShareResult({ href: link.href, copied: false });
+    }
+  }
+  useEffect(() => {
+    if (shareFeedback && !shareFeedback.copied) {
+      manualLink.current?.focus();
+      manualLink.current?.select();
+    }
+  }, [shareFeedback]);
   const audioRef = useRef<{
     context: AudioContext;
     oscillator: OscillatorNode;
@@ -198,7 +223,7 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
   useEffect(() => () => stopAudio(false), []);
 
   return (
-    <main className="sound-lab-page">
+    <main className="sound-lab-page sound-wave-lab">
       <section className="sound-lab-hero" aria-labelledby="sound-lab-title">
         <div className="sound-lab-back-actions">
           <button className="sound-lab-back sound-lab-back-secondary" type="button" onClick={onBack}>
@@ -216,9 +241,7 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
           <h1 id="sound-lab-title">
             {text(language, "声音波形实验室", "Sound Wave Lab", "音の波形実験室", "소리 파형 실험실")}
           </h1>
-          <p>
-            {text(language, "对照当前公式与波形，观察频率、振幅和相位分别改变什么。", "Compare the current formula and waveform to observe what frequency, amplitude, and phase each change.", "式と波形を見比べ、周波数・振幅・位相がそれぞれ何を変えるか確かめましょう。", "현재 수식과 파형을 비교하며 주파수, 진폭, 위상이 각각 무엇을 바꾸는지 관찰하세요.")}
-          </p>
+          <TopicLearningGuide topicKey="sound-wave" language={language} lab />
         </div>
       </section>
 
@@ -233,7 +256,6 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
               {currentWaveLabel}
             </strong>
             <code>{formula}</code>
-            <span className="sound-lab-derived">T = {periodMs.toFixed(2)} ms · λ ≈ {wavelengthM.toFixed(3)} m</span>
           </div>
           <svg
             aria-label={text(language, "当前声音波形图", "Current sound waveform", "現在の音の波形", "현재 소리 파형")}
@@ -266,6 +288,21 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
               {text(language, "周期 T（时间）", "Period T (time)", "周期 T（時間）", "주기 T (시간)")}
             </text>
           </svg>
+          <div className="lab-sliders sound-wave-frequency">
+            <label>
+              <span>
+                {text(language, "频率", "Frequency", "周波数", "주파수")}
+                <strong>{frequency} Hz</strong>
+              </span>
+              <input
+                aria-label={text(language, "频率", "Frequency", "周波数", "주파수")}
+                aria-describedby="sound-wave-period"
+                max="880" min="110" step="10" type="range" value={frequency}
+                onChange={(event) => setFrequency(Number(event.target.value))}
+              />
+            </label>
+            <small className="sound-lab-derived" id="sound-wave-period">T = {periodMs.toFixed(2)} ms · λ ≈ {wavelengthM.toFixed(3)} m</small>
+          </div>
           <div className="sound-lab-comparison">
             <p>{text(language, "横轴：时间（ms），固定 0–10 ms；纵轴：归一化幅度 x(t)，不是实测 Pa 或 dBSPL。", "Horizontal: time (ms), fixed at 0–10 ms. Vertical: normalized amplitude x(t), not measured Pa or dBSPL.", "横軸は時間（ms）で 0–10 ms に固定。縦軸は正規化振幅 x(t) で、実測の Pa や dBSPL ではありません。", "가로축은 시간(ms)이며 0–10 ms로 고정됩니다. 세로축은 정규화 진폭 x(t)이며 실측 Pa 또는 dBSPL이 아닙니다.")}</p>
             <label><input type="checkbox" checked={compare} onChange={event => setCompare(event.target.checked)} />{text(language, "显示原始状态（虚线）：正弦波 · 440 Hz · A 0.60 · φ 0", "Original (dashed): sine · 440 Hz · A 0.60 · φ 0", "初期状態（破線）：正弦波 · 440 Hz · A 0.60 · φ 0", "초기 상태(점선): 정현파 · 440 Hz · A 0.60 · φ 0")}</label>
@@ -305,30 +342,23 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
               <Pause size={16} aria-hidden="true" />
               {text(language, "停止", "Stop", "停止", "정지")}
             </button>
-            <button className="sine-button" type="button" onClick={() => { stopAudio(); setWaveform("sine"); setAmplitude(0.6); setFrequency(440); setPhase(0); }}>
+            <button className="sine-button" type="button" onClick={() => { stopAudio(); setWaveform("sine"); setAmplitude(0.6); setFrequency(440); setPhase(0); setCompare(true); }}>
               <RotateCcw size={16} aria-hidden="true" />{text(language, "重置", "Reset", "リセット", "초기화")}
             </button>
             <span className={isPlaying ? "sine-status playing" : "sine-status"}>
               {isPlaying ? (text(language, "播放中", "Playing", "再生中", "재생 중")) : text(language, "未播放", "Stopped", "停止中", "정지됨")}
             </span>
+            <button className="sine-button" type="button" title={shareLabel} onClick={copyExperiment}>
+              <Link2 size={16} aria-hidden="true" />{shareLabel}
+            </button>
           </div>
+          {shareFeedback && (shareFeedback.copied
+            ? <small className="sound-lab-derived sound-wave-share" role="status">{text(language, "实验链接已复制", "Experiment link copied", "実験リンクをコピーしました", "실험 링크를 복사했습니다")}</small>
+            : <label className="sound-lab-derived sound-wave-share">{text(language, "手动复制实验链接", "Copy the link manually", "リンクを手動でコピー", "링크 직접 복사")}
+                <input ref={manualLink} readOnly value={link.href} onFocus={event => event.target.select()} />
+              </label>)}
 
           <div className="lab-sliders">
-            <label>
-              <span>
-                {text(language, "频率", "Frequency", "周波数", "주파수")}
-                <strong>{frequency} Hz</strong>
-              </span>
-              <input
-                aria-label={text(language, "频率", "Frequency", "周波数", "주파수")}
-                max="880"
-                min="110"
-                step="10"
-                type="range"
-                value={frequency}
-                onChange={(event) => setFrequency(Number(event.target.value))}
-              />
-            </label>
             <label>
               <span>
                 {text(language, "振幅", "Amplitude", "振幅", "진폭")}
@@ -371,7 +401,7 @@ export function SoundWaveLab({ language, onBack, onBackToDetails }: SoundWaveLab
           </div>
         </div>
       </section>
-
+      <ContentCredibility topicKey="sound-wave" language={language} lab />
     </main>
   );
 }

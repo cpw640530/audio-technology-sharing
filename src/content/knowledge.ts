@@ -433,25 +433,25 @@ export const categories: Category[] = [
       {
         title: { zh: "声音与音频单位", "zh-Hant": traditional("声音与音频单位"), en: "Sound and Audio Units", ja: "音とオーディオの単位", ko: "소리와 오디오 단위" },
         summary: {
-          zh: "区分 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms 等常见单位和参考点。", "zh-Hant": traditional("区分 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms 等常见单位和参考点。"),
-          en: "Distinguish common units and references such as dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, and ms.",
-          ja: "dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms などの一般的な単位と基準値を区別します。",
-          ko: "dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit와 ms 같은 주요 단위와 기준을 구분합니다."
+          zh: "区分 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms 等常见单位、参考域和测量方法。", "zh-Hant": traditional("区分 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms 等常见单位、参考域和测量方法。"),
+          en: "Distinguish common units, reference domains, and measurement methods such as those for dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, and ms.",
+          ja: "dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、ms などの一般的な単位、基準領域、測定方法を区別します。",
+          ko: "dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit와 ms 같은 주요 단위, 기준 영역과 측정 방법을 구분합니다."
         },
         bullets: [
-          { zh: "dB 是比例，dBSPL / dBFS / dBu / dBV 的参考点不同", "zh-Hant": traditional("dB 是比例，dBSPL / dBFS / dBu / dBV 的参考点不同"), en: "dB is a ratio; dBSPL, dBFS, dBu, and dBV use different references", ja: "dB は比率であり、dBSPL、dBFS、dBu、dBV の基準値は異なります", ko: "dB는 비율이며 dBSPL, dBFS, dBu와 dBV는 서로 다른 기준을 사용합니다" },
-          { zh: "LUFS 描述节目响度，dBFS 描述数字满刻度余量", "zh-Hant": traditional("LUFS 描述节目响度，dBFS 描述数字满刻度余量"), en: "LUFS describes program loudness, while dBFS describes digital full-scale headroom", ja: "LUFS は番組音量を、dBFS はデジタルフルスケールまでの余裕を表します", ko: "LUFS는 프로그램 음량을, dBFS는 디지털 풀 스케일까지의 헤드룸을 나타냅니다" },
+          { zh: "dB 是比值的对数表示；dBSPL / dBFS / dBu / dBV 属于不同参考域", "zh-Hant": traditional("dB 是比值的对数表示；dBSPL / dBFS / dBu / dBV 属于不同参考域"), en: "dB is a logarithmic representation of a ratio; dBSPL, dBFS, dBu, and dBV use different reference domains", ja: "dB は比の対数表示であり、dBSPL・dBFS・dBu・dBV は異なる基準領域を使います", ko: "dB는 비율의 로그 표시이며 dBSPL, dBFS, dBu와 dBV는 서로 다른 기준 영역을 사용합니다" },
+          { zh: "LUFS 结合 K 加权与时间积分描述节目响度，dBFS 描述数字满刻度余量", "zh-Hant": traditional("LUFS 结合 K 加权与时间积分描述节目响度，dBFS 描述数字满刻度余量"), en: "LUFS combines K-weighting and time integration for program loudness, while dBFS describes digital full-scale headroom", ja: "LUFS は K 特性の重み付けと時間積分で番組ラウドネスを表し、dBFS はデジタルフルスケールまでの余裕を表します", ko: "LUFS는 K 가중과 시간 적분으로 프로그램 음량을 나타내며 dBFS는 디지털 풀 스케일까지의 헤드룸을 나타냅니다" },
           { zh: "Hz、kHz、bit、sample、ms 常用于频率、采样、位深和延迟", "zh-Hant": traditional("Hz、kHz、bit、sample、ms 常用于频率、采样、位深和延迟"), en: "Hz, kHz, bit, sample, and ms describe frequency, sampling, bit depth, and latency", ja: "Hz、kHz、bit、sample、ms は周波数、サンプリング、ビット深度、遅延に使われます", ko: "Hz, kHz, bit, sample과 ms는 주파수, 샘플링, 비트 깊이와 지연을 나타내는 데 사용됩니다" }
         ],
         detail: {
           explanation: {
-            zh: "音频里很多单位都写成 dB，但它们不是同一种东西。dB 本身只是两个量之间的对数比例；加上不同后缀后，参考点才被确定：dBSPL 参考空气声压，dBFS 参考数字满刻度，dBu 和 dBV 参考模拟电压，LUFS 则用于描述节目响度。理解这些单位的关键，是先问“相对于什么参考值”。", "zh-Hant": traditional("音频里很多单位都写成 dB，但它们不是同一种东西。dB 本身只是两个量之间的对数比例；加上不同后缀后，参考点才被确定：dBSPL 参考空气声压，dBFS 参考数字满刻度，dBu 和 dBV 参考模拟电压，LUFS 则用于描述节目响度。理解这些单位的关键，是先问“相对于什么参考值”。"),
-            en: "Many audio units include dB, but they are not the same thing. dB itself is a logarithmic ratio between two quantities; the suffix defines the reference: dBSPL refers to acoustic pressure, dBFS to digital full scale, dBu and dBV to analog voltage, and LUFS to program loudness. The key question is always: relative to what reference?",
-            ja: "音声分野には dB を含む単位が多くありますが、同じものではありません。dB 自体は 2 つの量の対数比で、接尾辞が基準値を決めます。dBSPL は音圧、dBFS はデジタルフルスケール、dBu と dBV はアナログ電圧、LUFS は番組音量を基準にします。常に「何を基準にした値か」を確認することが重要です。",
-            ko: "오디오 분야에는 dB를 포함하는 단위가 많지만 모두 같은 것은 아닙니다. dB 자체는 두 양의 로그 비율이고 접미사가 기준을 정합니다. dBSPL은 음압, dBFS는 디지털 풀 스케일, dBu와 dBV는 아날로그 전압, LUFS는 프로그램 음량을 기준으로 합니다. 핵심 질문은 항상 무엇을 기준으로 하는가입니다."
+            zh: "音频里很多单位都写成 dB，但它们不是同一种东西。dB 本身是两个量之间的对数比；带参考的写法分别对应不同参考域：dBSPL 对应空气声压，dBFS 对应数字满刻度，dBu 和 dBV 对应模拟电压。LUFS 不是单纯换一个参考点，而是结合 K 加权和时间积分的节目响度度量。理解这些单位时，要同时问参考域和测量方法。", "zh-Hant": traditional("音频里很多单位都写成 dB，但它们不是同一种东西。dB 本身是两个量之间的对数比；带参考的写法分别对应不同参考域：dBSPL 对应空气声压，dBFS 对应数字满刻度，dBu 和 dBV 对应模拟电压。LUFS 不是单纯换一个参考点，而是结合 K 加权和时间积分的节目响度度量。理解这些单位时，要同时问参考域和测量方法。"),
+            en: "Many audio units include dB, but they are not the same thing. dB itself is a logarithmic ratio between two quantities; referenced forms belong to different domains: dBSPL describes acoustic pressure, dBFS digital full scale, and dBu and dBV analog voltage. LUFS is not just another reference point; it is a program-loudness measure combining K-weighting and time integration. Ask about both the reference domain and the measurement method.",
+            ja: "音声分野には dB を含む単位が多くありますが、同じものではありません。dB 自体は 2 つの量の対数比で、基準付きの表記は異なる領域に属します。dBSPL は音圧、dBFS はデジタルフルスケール、dBu と dBV はアナログ電圧を表します。LUFS は単に別の基準値へ置き換えたものではなく、K 特性の重み付けと時間積分を組み合わせた番組ラウドネスの指標です。基準領域と測定方法の両方を確認します。",
+            ko: "오디오 분야에는 dB를 포함하는 단위가 많지만 모두 같은 것은 아닙니다. dB 자체는 두 양의 로그 비율이고 기준이 있는 표기는 서로 다른 영역에 속합니다. dBSPL은 음압, dBFS는 디지털 풀 스케일, dBu와 dBV는 아날로그 전압을 나타냅니다. LUFS는 단순히 다른 기준점으로 바꾼 값이 아니라 K 가중과 시간 적분을 결합한 프로그램 음량 지표입니다. 기준 영역과 측정 방법을 함께 확인해야 합니다."
           },
           keyConcepts: [
-            { zh: "dB 不是绝对单位，必须知道参考点。20 dB SPL、-20 dBFS 和 +20 dBu 不能直接比较大小。", "zh-Hant": traditional("dB 不是绝对单位，必须知道参考点。20 dB SPL、-20 dBFS 和 +20 dBu 不能直接比较大小。"), en: "dB is not absolute without a reference. 20 dB SPL, -20 dBFS, and +20 dBu cannot be directly compared.", ja: "dB は基準値がなければ絶対量ではありません。20 dB SPL、-20 dBFS、+20 dBu をそのまま大小比較することはできません。", ko: "dB는 기준이 없으면 절대값이 아닙니다. 20 dB SPL, -20 dBFS와 +20 dBu를 직접 크기 비교할 수 없습니다." },
+            { zh: "dB 是比值的对数表示，解释电平时必须说明参考量。20 dB SPL、-20 dBFS 和 +20 dBu 不能直接比较大小。", "zh-Hant": traditional("dB 是比值的对数表示，解释电平时必须说明参考量。20 dB SPL、-20 dBFS 和 +20 dBu 不能直接比较大小。"), en: "dB is a logarithmic ratio, so a level needs its reference specified. 20 dB SPL, -20 dBFS, and +20 dBu cannot be directly compared.", ja: "dB は対数比なので、レベルを説明するには基準量を明示する必要があります。20 dB SPL、-20 dBFS、+20 dBu をそのまま大小比較することはできません。", ko: "dB는 로그 비율이므로 레벨을 설명할 때 기준량을 명시해야 합니다. 20 dB SPL, -20 dBFS와 +20 dBu를 직접 크기 비교할 수 없습니다." },
             { zh: "dBFS 的 0 dBFS 是数字满刻度上限，正常数字音频电平通常是负数，超过 0 dBFS 往往会削波。", "zh-Hant": traditional("dBFS 的 0 dBFS 是数字满刻度上限，正常数字音频电平通常是负数，超过 0 dBFS 往往会削波。"), en: "0 dBFS is digital full scale, so normal digital levels are usually negative; exceeding 0 dBFS often clips.", ja: "0 dBFS はデジタルフルスケールの上限なので、通常のデジタル音声レベルは負の値です。0 dBFS を超えると多くの場合クリップします。", ko: "0 dBFS는 디지털 풀 스케일의 상한이므로 정상적인 디지털 오디오 레벨은 보통 음수입니다. 0 dBFS를 넘으면 대개 클리핑이 발생합니다." },
             { zh: "dBSPL 关注空气中的声压级，常用于扬声器、噪声和听力安全；94 dB SPL 常对应 1 Pa 声压。", "zh-Hant": traditional("dBSPL 关注空气中的声压级，常用于扬声器、噪声和听力安全；94 dB SPL 常对应 1 Pa 声压。"), en: "dBSPL describes acoustic sound pressure, used for speakers, noise, and hearing safety; 94 dB SPL corresponds to 1 Pa pressure.", ja: "dBSPL は空気中の音圧レベルを表し、スピーカー、騒音、聴覚の安全に使われます。94 dB SPL は通常 1 Pa の音圧に相当します。", ko: "dBSPL은 공기 중 음압 레벨을 나타내며 스피커, 소음과 청각 안전에 사용됩니다. 94 dB SPL은 보통 1 Pa 음압에 해당합니다." },
             { zh: "dBu 和 dBV 是模拟电压单位：0 dBu = 0.775 Vrms，0 dBV = 1 Vrms，常用于线路电平和专业/消费设备接口。", "zh-Hant": traditional("dBu 和 dBV 是模拟电压单位：0 dBu = 0.775 Vrms，0 dBV = 1 Vrms，常用于线路电平和专业/消费设备接口。"), en: "dBu and dBV are analog voltage units: 0 dBu = 0.775 Vrms and 0 dBV = 1 Vrms, common for line level and pro/consumer interfaces.", ja: "dBu と dBV はアナログ電圧の単位です。0 dBu = 0.775 Vrms、0 dBV = 1 Vrms で、ラインレベルや業務用・民生機器のインターフェースによく使われます。", ko: "dBu와 dBV는 아날로그 전압 단위입니다. 0 dBu = 0.775 Vrms, 0 dBV = 1 Vrms이며 라인 레벨과 프로/소비자 장비 인터페이스에 흔히 사용됩니다." },
@@ -526,18 +526,18 @@ export const categories: Category[] = [
             type: "audio-units",
             title: { zh: "声音与音频单位实验室", "zh-Hant": traditional("声音与音频单位实验室"), en: "Sound and Audio Units Lab", ja: "音とオーディオの単位ラボ", ko: "소리와 오디오 단위 실험실" },
             description: {
-              zh: "进入独立界面查看 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample 和 ms 的参考点、典型范围和换算关系。", "zh-Hant": traditional("进入独立界面查看 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample 和 ms 的参考点、典型范围和换算关系。"),
-              en: "Open an independent lab to inspect references, typical ranges, and conversion relationships for dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, sample, and ms.",
-              ja: "独立したラボで、dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample、ms の基準値、代表的な範囲、換算関係を確認します。",
-              ko: "독립 실험실에서 dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, sample과 ms의 기준, 일반적인 범위와 변환 관계를 살펴봅니다."
+              zh: "进入独立界面查看 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample 和 ms 的参考域、测量方法、典型范围和换算关系。", "zh-Hant": traditional("进入独立界面查看 dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample 和 ms 的参考域、测量方法、典型范围和换算关系。"),
+              en: "Open an independent lab to inspect reference domains, measurement methods, typical ranges, and conversion relationships for dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, sample, and ms.",
+              ja: "独立したラボで、dBSPL、dBFS、dBu、dBV、LUFS、Hz、bit、sample、ms の基準領域、測定方法、代表的な範囲、換算関係を確認します。",
+              ko: "독립 실험실에서 dBSPL, dBFS, dBu, dBV, LUFS, Hz, bit, sample과 ms의 기준 영역, 측정 방법, 일반적인 범위와 변환 관계를 살펴봅니다."
             },
             buttonLabel: { zh: "打开声音与音频单位实验室", "zh-Hant": traditional("打开声音与音频单位实验室"), en: "Open sound and audio units lab", ja: "音とオーディオの単位ラボを開く", ko: "소리와 오디오 단위 실험실 열기" }
           },
           misconception: {
-            zh: "看到 dB 不能默认它们能直接比较。声压、电压、数字满刻度和节目响度的参考点不同，必须先看后缀和测量场景。", "zh-Hant": traditional("看到 dB 不能默认它们能直接比较。声压、电压、数字满刻度和节目响度的参考点不同，必须先看后缀和测量场景。"),
-            en: "Do not assume all dB values are directly comparable. Acoustic pressure, analog voltage, digital full scale, and program loudness use different references, so check the suffix and measurement context first.",
-            ja: "すべての dB 値を直接比較できると考えてはいけません。音圧、アナログ電圧、デジタルフルスケール、番組音量は異なる基準を使うため、まず接尾辞と測定状況を確認します。",
-            ko: "모든 dB 값을 직접 비교할 수 있다고 생각하면 안 됩니다. 음압, 아날로그 전압, 디지털 풀 스케일과 프로그램 음량은 서로 다른 기준을 사용하므로 먼저 접미사와 측정 상황을 확인해야 합니다."
+            zh: "看到 dB 不能默认它们能直接比较。声压、电压、数字满刻度和节目响度的参考域、测量方法不同，必须先看后缀和测量场景。", "zh-Hant": traditional("看到 dB 不能默认它们能直接比较。声压、电压、数字满刻度和节目响度的参考域、测量方法不同，必须先看后缀和测量场景。"),
+            en: "Do not assume all dB values are directly comparable. Acoustic pressure, analog voltage, digital full scale, and program loudness use different reference domains and measurement methods, so check the suffix and measurement context first.",
+            ja: "すべての dB 値を直接比較できると考えてはいけません。音圧、アナログ電圧、デジタルフルスケール、番組音量は基準領域や測定方法が異なるため、まず接尾辞と測定状況を確認します。",
+            ko: "모든 dB 값을 직접 비교할 수 있다고 생각하면 안 됩니다. 음압, 아날로그 전압, 디지털 풀 스케일과 프로그램 음량은 기준 영역과 측정 방법이 다르므로 먼저 접미사와 측정 상황을 확인해야 합니다."
           },
           contentDirection: {
             zh: "适合扩展为单位速查表、参考点对照图、dBu/dBV 电压换算、dBFS headroom 图和 samples/ms 延迟换算工具。", "zh-Hant": traditional("适合扩展为单位速查表、参考点对照图、dBu/dBV 电压换算、dBFS headroom 图和 samples/ms 延迟换算工具。"),

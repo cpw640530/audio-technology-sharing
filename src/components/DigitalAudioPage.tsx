@@ -223,6 +223,11 @@ export function DigitalAudioPage({ relatedTopics, language, onBack, onOpenLab, o
           </div>
         </section>
 
+        <section className="sound-topic-section">
+          <h2>{text(language, "把结论交给下一层", "Carry the conclusion to the next layer", "結論を次の層へ渡す", "결론을 다음 계층으로 전달하기")}</h2>
+          <p>{text(language, "本篇回答了三个具体问题：采样把连续时间变成离散时刻，量化把连续幅度映射到有限等级，PCM 把这些码值按格式保存；DAC 再通过保持和重建滤波得到模拟输出。未解的具体问题是：PCM 数值、DAC 电压和实际声压分别以什么为参考，哪些换算必须经过硬件参数或现场校准？", "This guide answered three concrete questions: sampling turns continuous time into discrete instants, quantization maps continuous amplitude to finite levels, and PCM stores those codes in a defined format; a DAC then uses holding and reconstruction filtering to produce analog output. The unresolved question is which references define PCM values, DAC voltage, and real sound pressure, and which conversions require hardware parameters or field calibration.", "この章では三つの問いに答えました。標本化は連続時間を離散時刻にし、量子化は連続振幅を有限の段階へ写し、PCMはその符号値を形式に沿って保存します。DACはホールドと再構成フィルターを通してアナログ出力を作ります。未解決の問いは、PCM値、DAC電圧、実際の音圧がそれぞれ何を基準にし、どの換算にハードウェア仕様や現場校正が必要かです。", "이 글은 세 가지 질문에 답했습니다. 샘플링은 연속 시간을 이산 시점으로 바꾸고, 양자화는 연속 진폭을 유한한 레벨에 매핑하며, PCM은 그 코드 값을 정해진 형식으로 저장합니다. DAC는 홀드와 복원 필터를 거쳐 아날로그 출력을 만듭니다. 아직 남은 질문은 PCM 값, DAC 전압과 실제 음압이 각각 무엇을 기준으로 하며 어떤 환산에 하드웨어 사양이나 현장 교정이 필요한가입니다.")}</p>
+        </section>
+
       </TopicReadingLayout>
       {relatedTopics}
       <TopicPager language={language} onPrevious={onOpenPrevious} onBack={onBack} onNext={onOpenNext} />

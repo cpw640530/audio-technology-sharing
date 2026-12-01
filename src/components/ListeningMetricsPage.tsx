@@ -1,4 +1,5 @@
 import { traditional } from "../content/traditional";
+import { text } from "../content/language";
 import type { ReactNode } from "react";
 import { TopicReadingLayout } from "./TopicReadingLayout";
 import { ArrowLeft, BookOpen, Ear, Gauge } from "lucide-react";
@@ -260,6 +261,7 @@ export function ListeningMetricsPage({ relatedTopics, language, onBack, onOpenLa
             ))}
           </ol>
           <p className="sound-topic-note">{detail.misconception[language]}</p>
+          <p className="sound-topic-note">{text(language, "本篇的结论是：先在统一条件下描述可复现的听感问题，再选择匹配的指标并写清参考量、带宽、时间尺度和设备；指标用于缩小排查范围，不单独决定音质。未解的问题是：在实际处理链中，如何根据这些证据选择滤波、EQ 或动态处理？", "The conclusion is: first describe a reproducible listening problem under controlled conditions, then choose matching metrics and state the reference, bandwidth, time scale, and device; metrics narrow an investigation but do not decide sound quality alone. The unresolved question is how to choose filtering, EQ, or dynamics in a real processing chain from that evidence.", "この章の結論は、統制した条件で再現可能な聴感の問題を記述し、基準値・帯域幅・時間尺度・機器を明記したうえで対応する指標を選ぶことです。指標は調査範囲を絞りますが、それだけで音質を決めません。未解決の問いは、その証拠から実際の処理経路でフィルター、EQ、ダイナミクスをどう選ぶかです。", "이 글의 결론은 통제된 조건에서 재현 가능한 청감 문제를 먼저 설명하고 기준, 대역폭, 시간 척도와 장치를 명시한 뒤 맞는 지표를 선택하는 것입니다. 지표는 조사 범위를 좁히지만 그것만으로 음질을 결정하지 않습니다. 아직 남은 질문은 이 근거를 바탕으로 실제 처리 경로에서 필터, EQ 또는 다이내믹 처리를 어떻게 선택할 것인가입니다.")}</p>
         </section>
 
       </TopicReadingLayout>

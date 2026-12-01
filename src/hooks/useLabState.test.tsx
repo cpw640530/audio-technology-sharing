@@ -13,6 +13,19 @@ function Controls() {
 const key = `${labStoragePrefix}sound-wave:frequency`;
 const lab = (topic = "sound-wave", onError = vi.fn()) => <LabSession topic={topic} onError={onError}><Controls /></LabSession>;
 
+it("edits and resets a shared session without reading or overwriting personal settings", () => {
+  localStorage.setItem(key, "600");
+  const shared = render(<LabSession topic="sound-wave" sharedValues={{frequency: 880}} onError={vi.fn()}><Controls /></LabSession>);
+  expect(screen.getByLabelText("Frequency")).toHaveValue("880");
+  fireEvent.change(screen.getByLabelText("Frequency"), {target: {value: "770"}});
+  fireEvent(window, new Event("pagehide"));
+  fireEvent.click(screen.getByText("Reset"));
+  expect(screen.getByLabelText("Frequency")).toHaveValue("440");
+  shared.unmount();
+  render(lab());
+  expect(screen.getByLabelText("Frequency")).toHaveValue("600");
+});
+
 it("debounces edits, flushes on leaving, restores and resets without stale writes", () => {
   vi.useFakeTimers();
   const view = render(lab());

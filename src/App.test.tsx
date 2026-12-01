@@ -215,7 +215,7 @@ describe("Audio knowledge app", () => {
     await waitFor(() => expect(document.querySelector(".route-loading")).not.toBeInTheDocument());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(topic.detail.lab!.title[language]);
     fireEvent.change(screen.getByRole("slider", { name: "500 Hz" }), { target: { value: "0" } });
-    expect(screen.getByTestId("spectrum-line-1")).toHaveAttribute("data-amplitude", "0");
+    expect(screen.queryByTestId("spectrum-line-1")).not.toBeInTheDocument();
     fireEvent.click(document.querySelectorAll<HTMLButtonElement>(".sound-lab-back-actions button")[1]);
     await waitFor(() => expect(document.querySelector(".route-loading")).not.toBeInTheDocument());
     expect(screen.getByRole("main", { name: topic.title[language] })).toBeInTheDocument();

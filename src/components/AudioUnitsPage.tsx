@@ -164,6 +164,11 @@ export function AudioUnitsPage({ relatedTopics, language, onBack, onOpenLab, onO
           </div>
         </section>
 
+        <section className="sound-topic-section">
+          <h2>{text(language, "把参考量带回听感", "Carry references into listening", "基準値を聴感へつなぐ", "기준을 청감으로 연결하기")}</h2>
+          <p>{text(language, "本篇的结论是：dB 是比值的对数表示；dBFS、dBu、dBV、dBSPL 属于不同参考域，LUFS 则结合 K 加权和时间积分描述节目响度。PCM 到真实声压还要经过 DAC 电压、功放、扬声器、距离和校准。未解的具体问题是：当听者报告忽大忽小、明亮、浑浊、底噪或破音时，哪些指标能帮助定位问题？", "The conclusion is: dB is a logarithmic representation of a ratio; dBFS, dBu, dBV, and dBSPL use different reference domains, while LUFS combines K-weighting and time integration to describe program loudness. Connecting PCM to real sound pressure also requires DAC voltage, amplifier, speaker, distance, and calibration. The unresolved question is which metrics can locate an issue when a listener reports uneven loudness, brightness, muddiness, noise, or roughness.", "この章の結論は、dBは比の対数表示であり、dBFS・dBu・dBV・dBSPLは異なる基準領域を使い、LUFSはK特性の重み付けと時間積分を組み合わせて番組ラウドネスを表すということです。PCMを実際の音圧へ結び付けるには、DAC電圧、アンプ、スピーカー、距離、校正も必要です。未解決の問いは、音量の不均一、明るさ、こもり、ノイズ、破綻が報告されたとき、どの指標で問題を切り分けるかです。", "이 글의 결론은 dB가 비율의 로그 표시이고 dBFS, dBu, dBV, dBSPL은 서로 다른 기준 영역을 사용하며 LUFS는 K 가중과 시간 적분을 결합해 프로그램 음량을 나타낸다는 점입니다. PCM을 실제 음압으로 연결하려면 DAC 전압, 앰프, 스피커, 거리와 교정도 필요합니다. 아직 남은 질문은 청취자가 들쭉날쭉한 음량, 밝음, 탁함, 노이즈 또는 거친 소리를 말할 때 어떤 지표로 문제를 좁힐 것인가입니다.")}</p>
+        </section>
+
       </TopicReadingLayout>
       {relatedTopics}
       <TopicPager language={language} onPrevious={onOpenPrevious} onBack={onBack} onNext={onOpenNext} />

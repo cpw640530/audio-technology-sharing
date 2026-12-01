@@ -12,6 +12,20 @@ function Fixture({ topic = "sound-wave", language = "en" }: { topic?: TopicKey; 
 }
 
 describe("return-visit controls", () => {
+  it.each(["zh", "zh-Hant", "en", "ja", "ko"] as const)("offers a direct first experiment without empty history controls in %s", language => {
+    render(<ReadingMemoryProvider><ReadingShelf language={language} /></ReadingMemoryProvider>);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "#/labs/sound-wave");
+    expect(screen.getByText(/440 Hz.*880 Hz/)).toBeVisible();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(localStorage.getItem(learningStorageKey)).toBeNull();
+  });
+  it("keeps the collection accessible when only bookmarks exist", () => {
+    localStorage.setItem(learningStorageKey, JSON.stringify({ recent: [], favorites: ["sound-wave"] }));
+    render(<ReadingMemoryProvider><ReadingShelf language="en" /></ReadingMemoryProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "Bookmarks" }));
+    expect(screen.getByRole("link", { name: "What Sound Is" })).toHaveAttribute("href", "#/topics/sound-wave");
+    expect(screen.queryByText("Your first experiment")).not.toBeInTheDocument();
+  });
   it("records, deduplicates and caps recent visits while preserving bookmarks on remount", () => {
     const view = render(<Fixture />);
     fireEvent.click(screen.getByRole("button", { name: "Bookmark topic" }));
@@ -42,7 +56,7 @@ describe("return-visit controls", () => {
     expect(localStorage.getItem(learningStorageKey)).toBeNull();
     expect(localStorage.getItem(`${labStoragePrefix}sound-wave:frequency`)).toBeNull();
     expect(localStorage.getItem("audio-technology-language")).toBe("ko");
-    expect(screen.getByText("No recent visits")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Try it in the Sound Wave Lab" })).toHaveAttribute("href", "#/labs/sound-wave");
   });
   it("keeps controls functional when writing is blocked and syncs external changes", () => {
     const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });

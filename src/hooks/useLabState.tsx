@@ -1,20 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { clearLocalLearning, labStoragePrefix, readLocal, writeLocal } from "../content/localLearning";
 
-type LabSessionValue = { topic: string; active: { current: boolean }; reset: () => void; onError: () => void };
+type LabSessionValue = { topic: string; sharedValues?: Record<string, unknown>; active: { current: boolean }; reset: () => void; onError: () => void };
 export const LabSessionContext = createContext<LabSessionValue | null>(null);
 
-export function LabSession({ topic, children, onError }: { topic: string; children: ReactNode; onError: () => void }) {
+export function LabSession({ topic, children, onError, sharedValues }: { topic: string; children: ReactNode; onError: () => void; sharedValues?: Record<string, unknown> }) {
   const [revision, setRevision] = useState(0);
   const session = useMemo<LabSessionValue>(() => {
     const active = { current: true };
-    return { topic, active, onError, reset: () => {
+    return { topic, active, onError, sharedValues: revision > 0 && sharedValues ? {} : sharedValues, reset: () => {
       // Prevent unmount flushes from restoring parameters that the user just cleared.
       active.current = false;
-      clearLocalLearning(onError, topic);
+      if (!sharedValues) clearLocalLearning(onError, topic);
       setRevision(value => value + 1);
     } };
-  }, [topic, revision, onError]);
+  }, [topic, revision, onError, sharedValues]);
   return <LabSessionContext.Provider key={revision} value={session}>{children}</LabSessionContext.Provider>;
 }
 
@@ -23,7 +23,8 @@ export function useLabState<T>(name: string, initial: T | (() => T), validate: (
   const storageKey = `${labStoragePrefix}${session?.topic}:${name}`;
   const readFailed = useRef(false);
   const [value, setValue] = useState<T>(() => {
-    const saved = session ? readLocal(storageKey, () => { readFailed.current = true; }) : undefined;
+    const saved = session?.sharedValues ? session.sharedValues[name]
+      : session ? readLocal(storageKey, () => { readFailed.current = true; }) : undefined;
     return validate(saved) ? saved : typeof initial === "function" ? (initial as () => T)() : initial;
   });
   const current = useRef(value);
@@ -38,18 +39,18 @@ export function useLabState<T>(name: string, initial: T | (() => T), validate: (
     setValue(current.current);
   }, []);
   const flush = useCallback(() => {
-    if (!session?.active.current || !dirty.current || !validation.current(current.current)) return;
+    if (!session?.active.current || session.sharedValues || !dirty.current || !validation.current(current.current)) return;
     writeLocal(storageKey, current.current, session.onError);
     dirty.current = false;
   }, [session, storageKey]);
   useEffect(() => {
-    if (!session) return;
+    if (!session || session.sharedValues) return;
     if (readFailed.current) session?.onError();
     const timer = window.setTimeout(flush, 250);
     return () => window.clearTimeout(timer);
   }, [value, flush, session]);
   useEffect(() => {
-    if (!session) return;
+    if (!session || session.sharedValues) return;
     const onHidden = () => { if (document.hidden) flush(); };
     window.addEventListener("pagehide", flush);
     document.addEventListener("visibilitychange", onHidden);

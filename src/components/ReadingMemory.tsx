@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Bookmark, History, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowRight, Bookmark, History, RotateCcw, Trash2 } from "lucide-react";
 import { topicRoutes, topicHref } from "../content/topicRoutes";
 import { clearLocalLearning, emptyReadingMemory, learningStorageKey, readLocal, sanitizeReadingMemory, writeLocal, type ReadingMemory, type Visit } from "../content/localLearning";
 import type { Language } from "../content/knowledge";
@@ -85,6 +85,19 @@ export function ReadingShelf({ language }: { language: Language }) {
   const [confirmClear, setConfirmClear] = useState(false);
   if (!memory) return null;
   const t = (zh: string, en: string, ja: string, ko: string) => text(language, zh, en, ja, ko);
+  if (!memory.data.recent.length && !memory.data.favorites.length) {
+    return <section className="reading-shelf reading-start" aria-labelledby="reading-start-title">
+      <h2 id="reading-start-title">{t("第一个实验", "Your first experiment", "最初の実験", "첫 번째 실험")}</h2>
+      <p>{t(
+        "保持振幅不变，从 440 Hz 调到 880 Hz，波形会变高，还是变密？",
+        "Keep the amplitude fixed. When you go from 440 Hz to 880 Hz, do the peaks get taller or closer together?",
+        "振幅を変えずに 440 Hz から 880 Hz にすると、波の山は高くなる？ それとも間隔が狭くなる？",
+        "진폭은 그대로 두고 440 Hz에서 880 Hz로 올리면 파형의 마루가 높아질까요, 마루 사이가 좁아질까요?"
+      )}</p>
+      <a href={topicHref("sound-wave", "lab")}>{t("去声音波形实验室验证", "Try it in the Sound Wave Lab", "音の波形実験室で確かめる", "소리 파형 실험실에서 확인하기")} <ArrowRight size={16} aria-hidden="true" /></a>
+      <StorageWarning language={language} />
+    </section>;
+  }
   const recentLabel = t("最近阅读", "Recently viewed", "最近の閲覧", "최근 열람");
   const favoritesLabel = t("我的收藏", "Bookmarks", "ブックマーク", "북마크");
   const entries = tab === "recent" ? memory.data.recent : memory.data.favorites.map(key => ({ key, kind: "topic" as const }));

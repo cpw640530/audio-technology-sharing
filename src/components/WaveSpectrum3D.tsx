@@ -6,7 +6,9 @@ import type { Language } from "../content/knowledge";
 import { text } from "../content/language";
 import { componentFrequencies, componentSample, mixtureSample } from "./waveSpectrumModel";
 
-export default function WaveSpectrum3D({ amplitudes, phase, language }: { amplitudes: number[]; phase: number; language: Language }) {
+export default function WaveSpectrum3D({ amplitudes, phase, language, frequencies = componentFrequencies, phaseIndex = 2 }: {
+  amplitudes: number[]; phase: number; language: Language; frequencies?: readonly number[]; phaseIndex?: number;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<{ update: (a: number[], p: number) => void; view: (mode: string) => void }>();
   const [unavailable, setUnavailable] = useState(false);
@@ -55,9 +57,10 @@ export default function WaveSpectrum3D({ amplitudes, phase, language }: { amplit
     line([v(-4, -3, -2), v(-4, 3, -2)], "#93b5a9");
     for (const a of [-1, 0, 1]) label(String(a), -4.55, a * 3, -2);
     label("A", -4.4, 3.5, -2);
-    componentFrequencies.forEach((f, i) => label(`${f} Hz`, 5.1, 0, 2 - i * 2));
+    frequencies.forEach((f, i) => label(`${f} Hz`, 5.1, 0, 2 - i * 2));
     label("x(t) = Σ components", 0, -1.4, 5.3);
-    const curves = ["#7ee7d8", "#f0c470", "#f29a9a", "#ffffff"].map(color => line(Array.from({ length: 257 }, () => v(0, 0, 0)), color));
+    const curves = ["#7ee7d8", "#f0c470", "#f29a9a"].slice(0, frequencies.length)
+      .concat("#ffffff").map(color => line(Array.from({ length: 257 }, () => v(0, 0, 0)), color));
     line([v(-4, 0, 5), v(4, 0, 5)], "#55716b");
     api.current = {
       update(a, p) {
@@ -65,8 +68,11 @@ export default function WaveSpectrum3D({ amplitudes, phase, language }: { amplit
           const points = curve.geometry.getAttribute("position") as THREE.BufferAttribute;
           for (let n = 0; n <= 256; n++) {
             const time = n / 256 * .008;
-            const sample = i === 3 ? mixtureSample(time, a, p) : componentSample(time, i, a[i], i === 2 ? p : 0);
-            points.setXYZ(n, n / 256 * 8 - 4, sample * 3, i === 3 ? 5 : 2 - i * 2);
+            const sum = i === frequencies.length;
+            const sample = sum
+              ? mixtureSample(time, a, p, frequencies, phaseIndex)
+              : componentSample(time, i, a[i] ?? 0, i === phaseIndex ? p : 0, frequencies);
+            points.setXYZ(n, n / 256 * 8 - 4, sample * 3, sum ? 5 : 2 - i * 2);
           }
           points.needsUpdate = true; curve.geometry.computeBoundingSphere();
         }); render();
@@ -82,8 +88,8 @@ export default function WaveSpectrum3D({ amplitudes, phase, language }: { amplit
     controls.addEventListener("change", render);
     api.current.view("reset"); api.current.update(amplitudes, phase); resize();
     return () => { api.current = undefined; observer.disconnect(); controls.dispose(); resources.forEach(r => r.dispose()); renderer.dispose(); renderer.domElement.remove(); };
-  }, []);
-  useEffect(() => { api.current?.update(amplitudes, phase); }, [amplitudes, phase]);
+  }, [frequencies, phaseIndex]);
+  useEffect(() => { api.current?.update(amplitudes, phase); }, [amplitudes, phase, frequencies, phaseIndex]);
 
   return <section className="wave-spectrum-three">
     <div className="wave-spectrum-three-heading"><h2>{t("三维：分量与合成", "3D: components and sum", "3D：成分と合成", "3D: 성분과 합성")}</h2>

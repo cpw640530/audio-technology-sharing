@@ -359,9 +359,7 @@ function AppContent({ language }: { language: Language }) {
   if (activeView === "soundLab") {
     return (
       <div className="app-shell">
-        <Header
-          language={language}
-        />
+        <Header language={language} labIntroInPage />
         <SoundWaveLab language={language} onBack={() => setActiveView("knowledge")} onBackToDetails={() => setActiveView("soundTopicPage")} />
         <footer className="site-footer">
           <span>{interfaceCopy.footer[language]}</span>
@@ -917,6 +915,6 @@ function AppContent({ language }: { language: Language }) {
         {isWelcome && <LanguageSelect language={language} />}
       </div>
     </div>
-    <KnowledgeNavigationContext.Provider value={{ current: currentTopicKey, labTopic: route.kind === "lab" ? route.entry.key : undefined, onOpen: openTopic }}><RouteBoundary key={window.location.hash} language={language}><Suspense fallback={<p className="route-loading" role="status">{text(language, "正在加载内容…", "Loading content…", "読み込み中…", "콘텐츠 로딩 중…")}</p>}>{route.kind === "lab" && readingMemory ? <LabSession key={route.entry.key} topic={route.entry.key} onError={readingMemory.reportError}>{renderView()}</LabSession> : renderView()}</Suspense></RouteBoundary></KnowledgeNavigationContext.Provider>
+    <KnowledgeNavigationContext.Provider value={{ current: currentTopicKey, labTopic: route.kind === "lab" ? route.entry.key : undefined, onOpen: openTopic }}><RouteBoundary key={window.location.hash} language={language}><Suspense fallback={<p className="route-loading" role="status">{text(language, "正在加载内容…", "Loading content…", "読み込み中…", "콘텐츠 로딩 중…")}</p>}>{route.kind === "lab" && readingMemory ? <LabSession key={route.entry.key} topic={route.entry.key} sharedValues={route.sharedValues} onError={readingMemory.reportError}>{renderView()}</LabSession> : renderView()}</Suspense></RouteBoundary></KnowledgeNavigationContext.Provider>
   </>;
 }

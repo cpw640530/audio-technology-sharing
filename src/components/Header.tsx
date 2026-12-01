@@ -11,9 +11,10 @@ import { ReadingActions } from "./ReadingMemory";
 
 type HeaderProps = {
   language: Language;
+  labIntroInPage?: boolean;
 };
 
-export function Header({ language }: HeaderProps) {
+export function Header({ language, labIntroInPage = false }: HeaderProps) {
   const navigation = useContext(KnowledgeNavigationContext);
   return (
     <>
@@ -39,8 +40,10 @@ export function Header({ language }: HeaderProps) {
         </nav>
       </header>
       <ReadingActions language={language} />
-      {navigation?.labTopic && <ContentCredibility topicKey={navigation.labTopic} language={language} lab />}
-      {navigation?.labTopic && <TopicLearningGuide topicKey={navigation.labTopic} language={language} lab />}
+      {!labIntroInPage && navigation?.labTopic && <>
+        <ContentCredibility topicKey={navigation.labTopic} language={language} lab />
+        <TopicLearningGuide topicKey={navigation.labTopic} language={language} lab />
+      </>}
     </>
   );
 }
