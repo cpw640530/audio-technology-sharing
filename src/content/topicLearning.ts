@@ -129,7 +129,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     question: l("双耳的时间差、级差和频谱线索怎样构成方向与空间感？", "How do binaural timing, level, and spectral cues create direction and space?", "両耳の時間差・レベル差・周波数特性は方向と空間感をどう作るのでしょうか。", "양 귀의 시간, 레벨, 스펙트럼 단서는 방향과 공간감을 어떻게 만들까요?"),
     next: "automotive-audio",
     transition: l("空间线索进入车厢后，还要考虑座位、扬声器位置和反射环境。", "In a cabin, spatial cues also depend on seats, speaker placement, and reflections.", "車内では座席・スピーカー配置・反射も空間の手掛かりに影響します。", "차량 안에서는 좌석, 스피커 배치, 반사도 공간 단서에 영향을 줍니다."),
-    labTask: l("分别改变声源方向、头部朝向和房间反射，比较双耳差异与早期反射的时间位置。", "Vary source direction, head orientation, and room reflections separately; compare binaural differences and early-reflection timing.", "音源方向・頭の向き・室内反射を別々に変え、両耳差と初期反射の時間位置を比べます。", "음원 방향, 머리 방향, 실내 반사를 따로 바꿔 양 귀 차이와 초기 반사 시점을 비교합니다.")
+    labTask: l("戴耳机听同一声音：仅改变到达时间或电平，声像会怎样移动？", "Listen on headphones: where does the same sound move when only timing or level changes?", "ヘッドホンで時間差のみ・レベル差のみの場合を聴き比べます。", "헤드폰으로 시간차만 또는 레벨차만 바꾼 소리를 비교합니다.")
   },
   "ai-overview": {
     prerequisite: "sampling-quantization",
@@ -152,7 +152,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     question: l("文本怎样经过读音、韵律和声学建模，最终重建为语音？", "How does text become speech through pronunciation, prosody, acoustic modeling, and reconstruction?", "テキストは発音・韻律・音響モデル・再構成を経てどう音声になるのでしょうか。", "텍스트는 발음, 운율, 음향 모델링, 복원을 거쳐 어떻게 음성이 될까요?"),
     next: "ai-generation",
     transition: l("理解语音生成后，再看音乐与音效如何受提示和时长条件控制。", "After speech generation, explore prompt and duration conditioning for music and effects.", "音声生成の次に、音楽・効果音のプロンプトと長さ条件を見ます。", "음성 생성 다음에는 음악·효과음의 프롬프트와 길이 조건을 봅니다."),
-    labTask: l("调整语速和停顿，观察时长展开与声学帧；切换路线比较重建步骤，示意不生成真人语音。", "Adjust rate and pauses to inspect duration expansion and acoustic frames; compare reconstruction routes without generating real speech.", "話速・ポーズで長さ展開と音響フレームを見て、再構成経路を比べます。実音声は生成しません。", "속도·멈춤으로 길이 확장과 음향 프레임을 보고 복원 경로를 비교합니다. 실제 음성을 생성하지 않습니다.")
+    labTask: l("试听同一句话的两种停顿，对照后半句的起声时刻。", "Listen to the same sentence with two pauses. When does the second phrase start?", "同じ文の二つのポーズを聴き、後半の開始時刻を比べます。", "같은 문장의 두 쉼을 듣고 뒷구절의 시작 시점을 비교합니다.")
   },
   "ai-generation": {
     prerequisite: "ai-overview",
@@ -168,7 +168,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     question: l("怎样把类别分数变成带起止时间的事件，同时控制误报和漏报？", "How do class scores become timed events while balancing false alarms and misses?", "クラススコアを時間区間へ変え、誤報と見逃しをどう調整するのでしょうか。", "클래스 점수를 시간 구간으로 바꾸며 오탐과 미탐을 어떻게 조절할까요?"),
     next: "iot-content",
     transition: l("事件标签进入产品后，还需要告警策略、隐私保护和现场验证。", "Product deployment adds alert policies, privacy, and field validation to event labels.", "製品化ではラベルに加え、通知方針・プライバシー・現場検証が必要です。", "제품에서는 라벨 외에 알림 정책, 개인정보 보호, 현장 검증이 필요합니다."),
-    labTask: l("调分数阈值与最短时长，比较同一组预设分数的事件区间、误报和漏检。", "Vary score threshold and minimum duration; compare intervals, false alarms, and misses for the same preset scores.", "同じ設定済みスコアで閾値・最短長を変え、イベント区間・誤報・見逃しを比べます。", "같은 사전 설정 점수에서 임계값·최소 길이를 바꿔 이벤트 구간, 오탐, 미탐을 비교합니다.")
+    labTask: l("对照录音与离线分数，再用预设场景检查阈值和最短时长。", "Compare a recording with offline scores, then test threshold and duration rules on the preset scene.", "録音とオフラインのスコアを照合し、設定例で閾値と最短長を比較します。", "녹음과 오프라인 점수를 비교한 뒤 예시 장면에서 임계값과 최소 길이를 확인합니다.")
   },
   "ai-enhancement": {
     prerequisite: "speech-enhancement",
@@ -184,7 +184,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     question: l("神经编码怎样把音频变成离散码本索引，码率又由什么决定？", "How does a neural codec turn audio into codebook indices, and what sets the bitrate?", "ニューラルコーデックは音声をコードブック索引にどう変え、何がビットレートを決めるのでしょうか。", "신경 코덱은 오디오를 코드북 인덱스로 어떻게 바꾸며 무엇이 비트레이트를 결정할까요?"),
     next: "ai-generation",
     transition: l("这些索引也可成为生成模型的声音 token，但只有匹配的解码器才能重建音频。", "These indices can serve as audio tokens for generation, but reconstruction requires a matching decoder.", "索引は生成モデルの音声 token にもなりますが、再構成には対応デコーダーが必要です。", "인덱스는 생성 모델의 오디오 token이 될 수 있지만 복원에는 대응 디코더가 필요합니다."),
-    labTask: l("手算最近码本向量与码率例子，区分索引预算和最终音质；这里不运行神经编解码器。", "Work through nearest-codebook and bitrate examples; distinguish index budget from audio quality. No neural codec runs here.", "最近傍コードとビットレートの例を計算し、索引予算と音質を区別します。ニューラルコーデックは実行しません。", "최근접 코드와 비트레이트 예제를 계산해 인덱스 예산과 음질을 구분합니다. 신경 코덱을 실행하지 않습니다.")
+    labTask: l("先发送一级索引，再加一级：解码端查到了哪些向量？比较误差与码率。", "Send one index, then two. Which vectors does the decoder retrieve? Compare error and bitrate.", "索引を一つ、次に二つ送り、復元ベクトル・誤差・レートを比べます。", "인덱스를 하나, 그다음 둘 보내서 복원 벡터와 오차 및 전송률을 비교합니다.")
   },
   "meeting-communication": {
     prerequisite: "speech-enhancement",

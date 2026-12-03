@@ -4,6 +4,7 @@ import { text } from "../content/language";
 import { useLabState } from "../hooks/useLabState";
 import { useMemo } from "react";
 import type { Language } from "../content/knowledge";
+import { SpatialHeadphoneABComparison } from "./SpatialHeadphoneABComparison";
 
 type SpatialAudioLabProps = {
   language: Language;
@@ -652,6 +653,7 @@ export function SpatialAudioLab({ language, onBack, onBackToDetails }: SpatialAu
               sourceAngle={sourceAngle}
             />}
             {mode === "binaural" && <BinauralFlow language={language} angle={metrics.relativeAngle} distance={distance} />}
+            {mode === "binaural" && <SpatialHeadphoneABComparison language={language} relativeAngle={metrics.relativeAngle} />}
             {mode === "headTracking" && <HeadCoordinates language={language} sourceAngle={sourceAngle} headYaw={headYaw} />}
             {mode === "cues" && <BinauralCues language={language} relativeAngle={metrics.relativeAngle} itdMs={metrics.itdMs} ildDb={metrics.ildDb} distance={distance} />}
             {mode === "cues" && <RoomReflectionResponse distance={distance} language={language} reflection={reflection} />}

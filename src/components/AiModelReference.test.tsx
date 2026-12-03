@@ -51,6 +51,7 @@ it("does not conflate representations, model inference or public research with d
   expect(aiModelReferences.asr.comparison.en).toContain("no claim of public weights");
   expect(aiModelReferences.tts.stages[3].detail.en).toContain("not CosyVoice");
   expect(aiModelReferences.enhancement.boundary.en).toContain("does not run DPDFNet");
-  expect(aiModelReferences.event.boundary.en).toContain("Lab scores are presets");
+  expect(aiModelReferences.event.boundary.en).toContain("offline YAMNet window scores");
+  expect(aiModelReferences.event.boundary.en).toContain("a separate scene uses presets");
   expect(aiModelReferences.codec.stages[2].detail.en).toContain("Tokens/s is not bit/s");
 });

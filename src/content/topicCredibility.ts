@@ -150,12 +150,12 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("演示知道合成语音、噪声和回声各成分；这不是实际产品的盲分离或自适应 AEC，强度滑块不是 ERLE、MOS 或 SDK 性能。", "The demo knows the synthetic speech, noise and echo components. It is not blind separation or production adaptive AEC; strength is not ERLE, MOS or SDK performance.", "合成音声・雑音・エコーの成分を既知としています。盲分離や製品版適応 AEC ではなく、強度は ERLE・MOS・SDK 性能ではありません。", "합성 음성·잡음·에코 성분을 알고 있는 데모입니다. 실제 블라인드 분리나 적응 AEC가 아니며 강도는 ERLE·MOS·SDK 성능이 아닙니다.")
   },
   "spatial-audio": {
-    updatedAt: "2026-11-12", sources: [refs.webAudio],
+    updatedAt: "2026-12-03", sources: [refs.webAudio],
     methods: [
       { kind: "calculation", scope: l("方向、距离、耳间时差与增益关系。", "Direction, distance, interaural time and gain relations.", "方向・距離・両耳間時間差・ゲインの関係。", "방향·거리·양이간 시간차·이득 관계.") },
       { kind: "simulation", scope: l("简化头部与房间反射模型。", "Simplified head and room-reflection models.", "頭部と室内反射の簡略モデル。", "머리와 실내 반사의 단순 모델.") }
     ],
-    assumptions: l("方向与反射采用简化几何；不是个人 HRTF 测量或完整房间声场求解，图中数值不保证实际定位效果。", "Direction/reflections use simplified geometry, not personalized HRTF measurement or a full room-acoustic solver. Values do not guarantee real localization.", "方向・反射は簡略幾何です。個人 HRTF 測定や完全な室内音場解析ではなく、実際の定位を保証しません。", "방향·반사는 단순 기하 모델입니다. 개인 HRTF 측정이나 완전한 실내 음장 해석이 아니며 실제 정위 효과를 보장하지 않습니다.")
+    assumptions: l("耳机对照只隔离时差或级差；几何与反射均为简化模型，不是个人 HRTF 或完整房间声场，不能保证前后或高度定位。", "Headphone comparisons isolate timing or level. Geometry and reflections are simplified, not a personal HRTF or a room solver; front/back and elevation are not guaranteed.", "ヘッドホン比較は時間差またはレベル差のみです。簡略モデルであり、個人 HRTF・室内音場の計算や前後・高さの定位を保証しません。", "헤드폰 비교는 시간차 또는 레벨차만 분리합니다. 단순 모델이며 개인 HRTF나 실내 음장 계산이 아니므로 전후 및 높이 정위를 보장하지 않습니다.")
   },
   "meeting-communication": {
     updatedAt: "2026-11-12", sources: [refs.rtc, refs.webrtc],
@@ -181,7 +181,7 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("车厢与声区为示意布局；没有求解车内声场或运行实车 ANC，不能据此推断降噪分贝或座位隔离度。", "Cabin and zones are schematic. No cabin acoustic field or vehicle ANC is solved; noise reduction and seat isolation cannot be inferred.", "車室・ゾーンは模式配置です。実車音場や ANC を計算せず、低減 dB や座席間分離を推定できません。", "실내와 음향 구역은 도식입니다. 실차 음장이나 ANC를 계산하지 않으므로 저감 dB나 좌석 간 분리도를 추정할 수 없습니다.")
   },
   "iot-content": {
-    updatedAt: "2026-11-12", sources: [refs.assist, refs.loudness],
+    updatedAt: "2026-12-03", sources: [refs.assist, refs.loudness],
     methods: [{ kind: "illustration", scope: l("设备语音交互、录制与内容交付工作流。", "Device voice interaction, recording and delivery workflows.", "機器音声対話・録音・配信のワークフロー。", "기기 음성 상호작용·녹음·배포 워크플로.") }],
     assumptions: l("工作流是典型工程方案，不表示网页已连接智能家居或完成内容响度合规检测。", "Workflows are engineering examples, not a live smart-home connection or a loudness-compliance test.", "ワークフローは実装例であり、スマートホーム実接続やラウドネス適合検査ではありません。", "워크플로는 엔지니어링 예시이며 실제 스마트홈 연결이나 라우드니스 적합성 시험이 아닙니다.")
   },
@@ -202,12 +202,12 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("输入路径与分数为手工示例，没有音频编码器推理；滑块变化不能表示真实转写准确率，也不是 Qwen3-ASR 的 CTC 实现。", "Paths and scores are hand-built, without audio-encoder inference. Sliders do not measure transcription accuracy; the CTC example is not Qwen3-ASR's decoder.", "経路とスコアは手作りで、音声エンコーダ推論はありません。スライダーは認識精度を測らず、CTC 例は Qwen3-ASR の復号器ではありません。", "경로·점수는 수작업 예시이며 오디오 인코더 추론이 없습니다. 슬라이더는 전사 정확도를 측정하지 않으며 CTC 예시는 Qwen3-ASR 디코더가 아닙니다.")
   },
   "ai-tts": {
-    updatedAt: "2026-11-12", model: "tts", sources: aiModelReferences.tts.sources,
+    updatedAt: "2026-12-03", model: "tts", sources: aiModelReferences.tts.sources,
     methods: [
       { kind: "calculation", scope: l("固定音素时长展开与帧数预算。", "Expansion of fixed phoneme durations and frame budgets.", "固定音素長の展開とフレーム数の計算。", "고정 음소 길이 확장과 프레임 예산.") },
       { kind: "illustration", scope: l("FastSpeech、flow matching 与语音 token 路线。", "FastSpeech, flow-matching and speech-token routes.", "FastSpeech・flow matching・音声 token の経路。", "FastSpeech·flow matching·음성 token 경로.") }
     ],
-    assumptions: l("音素、时长和帧预算是教学设定；未运行 G2P、时长预测器、声码器或 codec 解码器，不生成真实合成语音。", "Phonemes, durations and budgets are teaching settings. No G2P, duration predictor, vocoder or codec decoder runs, and no speech is synthesized.", "音素・長さ・フレーム予算は教材設定です。G2P・長さ予測・ボコーダ・codec 復号器を実行せず、音声を合成しません。", "음소·길이·프레임 예산은 교육용 설정입니다. G2P·길이 예측기·보코더·codec 디코더를 실행하지 않으며 음성을 합성하지 않습니다.")
+    assumptions: l("帧预算为教学设定。试听用离线准备的同一句语音，只改变停顿，不在浏览器运行参考 TTS 模型或声码器。", "Frame budgets are illustrative. Listening compares the same offline speech with only the pause edited; the browser runs neither a reference TTS model nor a vocoder.", "フレーム数は教材設定です。試聴は同一のオフライン音声のポーズだけを変更し、参照 TTS やボコーダをブラウザで実行しません。", "프레임 예산은 교육용입니다. 듣기는 같은 오프라인 음성의 쉼만 바꾸며 브라우저에서 참조 TTS나 보코더를 실행하지 않습니다.")
   },
   "ai-generation": {
     updatedAt: "2026-11-12", model: "generation", sources: aiModelReferences.generation.sources,
@@ -218,12 +218,15 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("latent 图形与迭代次数不是模型状态；未运行 ACE-Step 或 Stable Audio，也未生成音频。序列长度不等于算力或质量。", "Latent blocks and iteration counts are not model states. Neither ACE-Step nor Stable Audio runs or generates audio. Sequence length is not compute cost or quality.", "latent 図や反復数は実モデル状態ではありません。ACE-Step・Stable Audio は実行せず、音声も生成しません。系列長は計算量や品質ではありません。", "latent 도형·반복 횟수는 실제 모델 상태가 아닙니다. ACE-Step·Stable Audio를 실행하거나 오디오를 생성하지 않습니다. 시퀀스 길이는 연산량·품질이 아닙니다.")
   },
   "ai-event": {
-    updatedAt: "2026-11-12", model: "event", sources: aiModelReferences.event.sources,
+    updatedAt: "2026-12-03", model: "event", sources: [...aiModelReferences.event.sources,
+      { name: "Google Research · YAMNet", url: "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet" },
+      { name: "ESC-50 · recordings and attribution", url: "https://github.com/karolpiczak/ESC-50" }
+    ],
     methods: [
-      { kind: "calculation", scope: l("阈值判定、连续区间合并与短事件过滤。", "Thresholds, contiguous event merging and short-event filtering.", "閾値判定・連続区間の統合・短イベント除去。", "임계값 판정·연속 구간 병합·짧은 이벤트 필터링.") },
+      { kind: "calculation", scope: l("录音各分析窗的 YAMNet 分数离线计算；教学场景的阈值判定、区间合并与时长过滤在页面计算。", "YAMNet window scores for the recording are calculated offline. Threshold, merging and duration rules for the teaching scene are evaluated in the browser.", "録音の YAMNet 窓スコアはオフライン計算。教材シーンの閾値判定・統合・長さフィルターはブラウザで計算。", "녹음의 YAMNet 창 점수는 오프라인 계산입니다. 교육 장면의 임계값 판정·병합·길이 필터는 브라우저에서 계산합니다.") },
       { kind: "simulation", scope: l("6 秒场景中预设的类别分数与参考区间。", "Preset class scores and reference intervals in a six-second scene.", "6 秒シーンの設定済みクラススコアと参照区間。", "6초 장면의 사전 설정 클래스 점수와 참조 구간.") }
     ],
-    assumptions: l("使用 0.5 秒时间格和预置分数，未运行 ATST-F；结果不能外推为模型的真实误报率、延迟或 DCASE 指标。", "Scores are presets on 0.5-second bins, not ATST-F inference. Results cannot establish real false-alarm rates, latency or DCASE metrics.", "0.5 秒単位の設定済みスコアであり、ATST-F 推論ではありません。実誤報率・遅延・DCASE 指標を示しません。", "0.5초 구간의 사전 설정 점수이며 ATST-F 추론이 아닙니다. 실제 오탐률·지연·DCASE 지표로 일반화할 수 없습니다.")
+    assumptions: l("录音示例展示 YAMNet 离线计算的分析窗分数，不是精确的事件起止时间。另一个 6 秒场景使用预设分数演示阈值和最短时长。两个示例都不能用来估计模型总体误报率。", "The recording uses offline YAMNet window scores, not precise event boundaries. The separate six-second scene uses presets for threshold and duration rules. Neither example estimates the model's overall false-alarm rate.", "録音例は YAMNet のオフライン窓スコアで、正確な開始・終了時刻ではありません。別の 6 秒例は設定値で閾値と最短長を説明します。どちらもモデル全体の誤報率を示しません。", "녹음 예시는 오프라인 YAMNet 창 점수이며 정확한 사건 경계가 아닙니다. 별도 6초 예시는 설정 점수로 임계값과 길이를 설명합니다. 두 예시 모두 모델의 전체 오탐률을 나타내지 않습니다.")
   },
   "ai-enhancement": {
     updatedAt: "2026-11-12", model: "enhancement", sources: [
@@ -237,8 +240,11 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("8 kHz、256 点 Hann 窗、hop 128；数据来自 24 条合成训练样本及留出片段。页面载入预计算结果，不是 DPDFNet 全量在线推理，也未验证真实语音泛化。", "8 kHz, 256-point Hann windows, hop 128; 24 synthetic training examples plus held-out clips. The page loads precomputed results, not full online DPDFNet inference; real-speech generalization is unvalidated.", "8 kHz・256 点 Hann 窓・hop 128、合成学習例 24 本と留保クリップを使います。事前計算結果であり、DPDFNet の全体推論や実音声への汎化検証ではありません。", "8 kHz·256점 Hann 창·hop 128, 합성 학습 예시 24개와 별도 평가 클립을 사용합니다. 사전 계산 결과이며 DPDFNet 전체 온라인 추론이나 실제 음성 일반화 검증이 아닙니다.")
   },
   "ai-codec": {
-    updatedAt: "2026-11-12", model: "codec", sources: aiModelReferences.codec.sources,
-    methods: [{ kind: "illustration", scope: l("编码器、VQ/RVQ 码本与解码器的原理图解。", "Encoder, VQ/RVQ codebook and decoder principles.", "エンコーダ・VQ/RVQ コードブック・デコーダの原理図。", "인코더·VQ/RVQ 코드북·디코더 원리 도식.") }],
-    assumptions: l("未运行神经 codec 或真实码本搜索；码率公式假设等大小码本和定长索引，实际码率还受熵编码、封包和辅助信息影响。", "No neural codec or real codebook search runs. Bitrate formulas assume equal-sized codebooks and fixed-length indices; entropy coding, packets and side information alter actual rates.", "ニューラル codec や実コードブック探索は実行しません。式は同サイズのコードブックと固定長索引を仮定し、実ビットレートにはエントロピー符号化・封包・補助情報が影響します。", "신경 codec이나 실제 코드북 탐색을 실행하지 않습니다. 식은 동일 크기 코드북·고정 길이 인덱스를 가정하며 실제 비트레이트에는 엔트로피 코딩·패킷·부가 정보가 영향을 줍니다.")
+    updatedAt: "2026-12-03", model: "codec", sources: aiModelReferences.codec.sources,
+    methods: [
+      { kind: "calculation", scope: l("在二维教学码本中查找最近向量，按索引重建并计算误差与定长索引码率。", "Nearest-vector search in toy 2D codebooks, index lookup, reconstruction error and fixed-length index rate.", "教材用の二次元コードブックで最近傍探索・索引による復元・誤差・固定長レートを計算。", "교육용 2차원 코드북에서 최근접 탐색, 인덱스 복원, 오차와 고정 길이 전송률 계산.") },
+      { kind: "illustration", scope: l("神经编码器与解码器的角色。", "Roles of the neural encoder and decoder.", "ニューラル符号器と復号器の役割。", "신경 인코더와 디코더의 역할.") }
+    ],
+    assumptions: l("使用教学码本而非训练权重；向量误差不是听感评分，原始码率不含封包或熵编码。", "Toy codebooks, not trained weights. Vector error is not perceived quality; raw rates exclude packet overhead and entropy coding.", "学習済み重みではなく教材用コードブックです。ベクトル誤差は聴感評価ではなく、生レートはパケットやエントロピー符号化を含みません。", "학습 가중치가 아닌 교육용 코드북입니다. 벡터 오차는 청감 점수가 아니며 원시 전송률은 패킷 및 엔트로피 부호화를 제외합니다.")
   }
 };

@@ -60,9 +60,9 @@ describe("content provenance", () => {
     expect(dates).toEqual([topicCredibility["ai-enhancement"].updatedAt, aiModelReviewDate]);
   });
 
-  it("does not label a static neural-codec explanation as executed quantization", () => {
-    expect(topicCredibility["ai-codec"].methods.map(method => method.kind)).toEqual(["illustration"]);
-    expect(topicCredibility["ai-codec"].assumptions.en).toContain("No neural codec or real codebook search runs");
+  it("distinguishes toy quantization from trained neural-codec inference", () => {
+    expect(topicCredibility["ai-codec"].methods.map(method => method.kind)).toEqual(["calculation", "illustration"]);
+    expect(topicCredibility["ai-codec"].assumptions.en).toContain("not trained weights");
     expect(topicCredibility["ai-event"].assumptions.en).toContain("presets");
     expect(topicCredibility["speech-enhancement"].assumptions.en).toContain("knows the synthetic");
   });

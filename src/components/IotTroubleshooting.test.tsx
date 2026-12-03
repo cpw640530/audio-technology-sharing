@@ -20,6 +20,11 @@ it.each(languages)("renders the embedded troubleshooting section in %s", languag
   expect(root).toHaveAttribute("aria-label", headings[language]);
   expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(headings[language]);
   expect(screen.getAllByRole("article")).toHaveLength(3);
+  const cases = root!.querySelectorAll("details");
+  expect(cases).toHaveLength(2);
+  expect(cases[0]).toHaveTextContent("0.125");
+  expect(cases[0]).toHaveTextContent("25%");
+  expect(cases[1]).toHaveTextContent("0.8 dB");
   expect(root!.querySelectorAll("h2")).toHaveLength(1);
   expect(container.querySelector("main, h1, button, .sound-lab-back-actions, .iot-responsive-workflow, .iot-content-diagram")).not.toBeInTheDocument();
   expect(container.textContent).not.toMatch(/(?:Lab|实验室|ラボ|랩)/);

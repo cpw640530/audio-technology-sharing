@@ -3,6 +3,7 @@ import { Music2, Pause, Volume2 } from "lucide-react";
 import type { Language } from "../content/knowledge";
 import { text } from "../content/language";
 import { animationLoop } from "./animationLoop";
+import { demoAudioEvent } from "../audio/demoAudio";
 
 export function WelcomeMusic({ language, autoplay = true }: { language: Language; autoplay?: boolean }) {
   const audio = useRef<{ context: AudioContext; gain: GainNode; analyser: AnalyserNode; media: HTMLAudioElement } | null>(null);
@@ -50,6 +51,29 @@ export function WelcomeMusic({ language, autoplay = true }: { language: Language
     }
   }, []);
 
+  useEffect(() => {
+    function pauseForDemo() {
+      const current = audio.current;
+      if (!current) return;
+      // A demo may start while autoplay is waiting for permission.
+      attempt.current++;
+      current.media.pause();
+      if (current.context.state === "running") void current.context.suspend().catch(() => {});
+      setPlaying(false);
+      setBusy(false);
+      setBlocked(false);
+    }
+    function mediaStarted(event: Event) {
+      if (event.target instanceof HTMLMediaElement && event.target !== audio.current?.media) pauseForDemo();
+    }
+    document.addEventListener(demoAudioEvent, pauseForDemo);
+    document.addEventListener("play", mediaStarted, true);
+    return () => {
+      document.removeEventListener(demoAudioEvent, pauseForDemo);
+      document.removeEventListener("play", mediaStarted, true);
+    };
+  }, []);
+
   useEffect(() => { if (autoplay) void toggle(); }, []);
 
   async function toggle() {
@@ -91,7 +115,7 @@ export function WelcomeMusic({ language, autoplay = true }: { language: Language
         // Start both in the gesture; a blocked media play rejects even if resume stays pending.
         await Promise.all([current.context.resume(), current.media.play()]);
       }
-      if (audio.current === current) setPlaying(current.context.state === "running" && !current.media.paused);
+      if (attempt.current === id && audio.current === current) setPlaying(current.context.state === "running" && !current.media.paused);
     } catch (reason) {
       if (attempt.current !== id) return;
       if (audio.current) {

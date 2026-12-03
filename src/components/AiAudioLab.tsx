@@ -3,9 +3,12 @@ import { ArrowLeft } from "lucide-react";
 import { AiDenoiseWalkthrough } from "./AiDenoiseWalkthrough";
 import { AsrWalkthrough } from "./AsrWalkthrough";
 import { TtsWalkthrough } from "./TtsWalkthrough";
+import TtsPauseCase from "./TtsPauseCase";
 import { AudioGenerationWalkthrough } from "./AudioGenerationWalkthrough";
 import { AudioEventWalkthrough } from "./AudioEventWalkthrough";
+import EventRecordingCase from "./EventRecordingCase";
 import { AiModelReference } from "./AiModelReference";
+import CodecResidualCase from "./CodecResidualCase";
 import type { AiAudioLabId, Language } from "../content/knowledge";
 
 type AiAudioLabProps = {
@@ -133,9 +136,11 @@ export function AiAudioLab({ labId = "event", language, onBack, onBackToDetails 
         <div className="ai-reading-section" id="ai-source"><AiModelReference mode={labId} language={language} compact /></div>
         {interactive ? <div className="ai-reading-section" id="ai-demo">
           <AiLabTransition labId={labId} language={language} />
-          {labId === "enhancement" ? <AiDenoiseWalkthrough language={language} /> : labId === "tts" ? <TtsWalkthrough language={language} /> : labId === "generation" ? <AudioGenerationWalkthrough language={language} /> : labId === "event" ? <AudioEventWalkthrough language={language} /> : <AsrWalkthrough language={language} />}
+          {labId === "event" && <EventRecordingCase language={language} />}
+          {labId === "enhancement" ? <AiDenoiseWalkthrough language={language} /> : labId === "tts" ? <><TtsWalkthrough language={language} /><TtsPauseCase language={language} /></> : labId === "generation" ? <AudioGenerationWalkthrough language={language} /> : labId === "event" ? <AudioEventWalkthrough language={language} /> : <AsrWalkthrough language={language} />}
         </div> : <div className="ai-reading-section" id="ai-equations">
           <AiLabTransition labId={labId} language={language} />
+          <CodecResidualCase language={language} />
           <AiEquationSection article={article} language={language} />
         </div>}
     </main>

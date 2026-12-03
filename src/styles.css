@@ -4284,6 +4284,21 @@ body.details-open {
   padding-left: 20px;
 }
 
+.iot-content-issue-card details {
+  border-top: 1px solid var(--ui-border, #d7e0dc);
+  padding-top: 0.65rem;
+}
+
+.iot-content-issue-card summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.iot-content-issue-card details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
 .iot-content-issue-card li {
   color: #3f4d49;
   font-size: 0.9rem;
