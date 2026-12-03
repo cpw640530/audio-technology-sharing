@@ -332,9 +332,7 @@ describe("Audio knowledge app", () => {
     const title = screen.getByRole("main").querySelector("h1")?.textContent;
     if (topic.detail.lab?.type === "ai-audio" && topic.detail.lab.initialMode !== "overview") {
       const paragraphs = Array.from(document.querySelectorAll(".sound-topic-intro p"));
-      expect(paragraphs.length).toBeGreaterThan(1);
-      expect(paragraphs.map(p => p.textContent).join(" ").replace(/\s+/g, " "))
-        .toBe(topic.detail.explanation[language].replace(/\s+/g, " "));
+      expect(paragraphs.map(p => p.textContent)).toEqual(topic.detail.explanation[language].split("\n\n"));
     }
     const contents = screen.getByRole("navigation", { name: language === "zh" ? "章节目录" : "Page contents" });
     const headings = Array.from(document.querySelectorAll(".sound-topic-content h2"));
@@ -728,9 +726,9 @@ describe("Audio knowledge app", () => {
     await waitFor(() => expect(document.querySelector(".route-loading")).not.toBeInTheDocument());
 
     const details = screen.getByRole("main", { name: "AI 音频事件识别" });
-    expect(
-      within(details).getByText("识别哭声、玻璃破碎、狗叫声、警报声等非语音事件。")
-    ).toBeInTheDocument();
+    expect(within(details).getByRole("heading", { name: "声音事件检测 · SED" })).toBeVisible();
+    expect(within(details).getByText("Dog bark: [2.23, 2.56) s")).toBeVisible();
+    expect(within(details).queryByRole("slider", { name: /分数阈值/ })).not.toBeInTheDocument();
     await user.click(within(details).getByText("进阶阅读", { selector: "summary" }));
     await waitFor(() => expect(document.querySelector(".route-loading")).not.toBeInTheDocument());
     expect(within(details).getByRole("heading", { name: "工程技术剖面" })).toBeInTheDocument();

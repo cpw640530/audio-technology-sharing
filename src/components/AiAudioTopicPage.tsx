@@ -63,10 +63,10 @@ const flows: Record<Exclude<AiAudioLabId, "overview">, Array<{ title: LocalizedT
     { title: l("质量与延迟", "Quality and latency", "品質と遅延", "품질과 지연"), detail: l("检查残留噪声、失真、可懂度和实时性。", "Check residual noise, distortion, intelligibility, and real-time behavior.", "残留ノイズ、ひずみ、明瞭度、リアルタイム性を確認します。", "잔여 잡음·왜곡·명료도·실시간 동작을 확인합니다.") }
   ],
   codec: [
-    { title: l("PCM 分帧", "Frame PCM", "PCM をフレーム化", "PCM 프레임화"), detail: l("把波形切成固定帧，准备编码。", "Split the waveform into fixed frames for coding.", "波形を固定長フレームに分けて符号化の準備をします。", "파형을 고정 프레임으로 나눠 코딩을 준비합니다.") },
-    { title: l("神经编码器", "Neural encoder", "ニューラルエンコーダ", "신경 인코더"), detail: l("把音频压缩到 latent 或离散 token。", "Compress audio into latents or discrete tokens.", "音声を latent または離散 token に圧縮します。", "오디오를 latent 또는 이산 token으로 압축합니다.") },
-    { title: l("量化与码流", "Quantize and packetize", "量子化とパケット化", "양자화와 패킷화"), detail: l("控制码率、延迟和传输封装。", "Control bitrate, latency, and transport packaging.", "ビットレート、遅延、伝送パッケージを制御します。", "비트레이트·지연·전송 패키징을 제어합니다.") },
-    { title: l("神经解码器", "Neural decoder", "ニューラルデコーダ", "신경 디코더"), detail: l("由匹配模型重建 PCM，不能与传统 Codec 混用。", "Reconstruct PCM with the matching model; it is not interchangeable with traditional codecs.", "対応するモデルで PCM を再構成します。従来の codec と互換ではありません。", "일치하는 모델로 PCM을 재구성하며 기존 코덱과 서로 바꿔 쓸 수 없습니다.") }
+    { title: l("从样本提取特征", "From samples to features", "サンプルから特徴へ", "샘플에서 특징으로"), detail: l("编码器读入 PCM 波形，在较稀疏的时间位置输出连续向量。向量描述这一带声音的特征，还不是能直接发送的码本编号。", "The encoder reads PCM and produces a sequence of continuous vectors at a lower time resolution. Each describes a stretch of sound; it is not yet a codebook index.", "符号器は PCM 波形を読み、より粗い時間刻みで連続ベクトルを出します。各ベクトルはその付近の音の特徴で、まだコードブックの番号ではありません。", "인코더는 PCM 파형을 읽고 더 긴 시간 간격으로 연속 벡터를 출력합니다. 각 벡터는 그 주변 소리의 특징이지 아직 코드북 번호는 아닙니다.") },
+    { title: l("第一张表选近似值", "Look up a first approximation", "最初の近似を選ぶ", "첫 번째 근삿값 찾기"), detail: l("量化器在第一张表里选离输入向量最近的一项，记下行号。表里有 4 项时，用 2 bit 就能指出其中任意一项，不必发送整行坐标。", "The quantizer finds the closest entry in the first table and records its row number. With four entries, two bits identify any row without sending its coordinates.", "量子化器は最初の表で入力に最も近い項目を選び、行番号を記録します。4 項目なら 2 bit でどの行かを指定でき、座標を送る必要はありません。", "양자화기는 첫 표에서 입력과 가장 가까운 항목을 골라 행 번호를 기록합니다. 네 항목이면 좌표 대신 2 bit로 어느 행인지 알릴 수 있습니다.") },
+    { title: l("第二张表补差值", "Encode what is left over", "残った差を符号化する", "남은 차이 부호화하기"), detail: l("用输入向量减去第一项，得到残差。第二张表去逼近的是这份差值，不是重新编码原始声音。若两张表各有 4 项，两个定长编号共占 4 bit。", "Subtract the first entry from the input. The second table approximates that remainder, not the original sound all over again. Two four-entry tables cost four fixed-width index bits in total per vector.", "入力から最初の項目を引いた残りが残差です。二つ目の表が近似するのは元の音ではなく、この差です。どちらも 4 項目なら固定長の番号は二つで計 4 bit です。", "입력에서 첫 항목을 빼면 잔차가 남습니다. 둘째 표는 원음을 다시 부호화하는 게 아니라 이 차이를 근사합니다. 두 표가 각각 네 항목이면 고정 길이 번호 둘은 모두 4 bit입니다.") },
+    { title: l("解码端查表相加", "Add the entries, then decode", "表の値を足して復号する", "표에서 찾아 더한 뒤 복호하기"), detail: l("接收端用两个编号分别查表，把两个向量相加。真实系统再把整串近似向量交给匹配的神经解码器生成 PCM。若两个输入给出相同的编号，单靠编号就分不出原来是哪一个。", "The receiver looks up each index in its own table and adds the two vectors. In a real codec, a matching neural decoder turns the sequence of approximations into PCM. If two inputs produce the same indices, the indices alone cannot tell them apart.", "受信側は各番号を対応する表で引き、二つのベクトルを足します。実機では近似ベクトル列を対応するニューラル復号器に渡して PCM を得ます。二つの入力が同じ番号列なら、番号だけでは元の入力を区別できません。", "수신기는 각 번호를 해당 표에서 찾아 두 벡터를 더합니다. 실제 코덱은 근사 벡터열을 짝이 맞는 신경 디코더에 넣어 PCM을 만듭니다. 서로 다른 입력이 같은 번호를 냈다면 번호만으로 둘을 구별할 수 없습니다.") }
   ]
 };
 
@@ -78,6 +78,12 @@ const modeLabels: Record<AiAudioLabId, LocalizedText> = {
   event: l("事件识别", "Event detection", "イベント認識", "이벤트 인식"),
   enhancement: l("音频增强", "Enhancement", "オーディオ強調", "오디오 향상"),
   codec: l("神经编码", "Neural coding", "ニューラル符号化", "신경 코딩")
+};
+
+const introHeadings: Partial<Record<AiAudioLabId, LocalizedText>> = {
+  tts: l("读音错了，还是停顿不对？", "Wrong pronunciation or a misplaced pause?", "読み間違いか、間の取り方か？", "발음이 틀렸을까요, 쉼이 어색할까요?"),
+  event: l("一条标签够不够给视频配字幕？", "Is a clip label enough to caption a video?", "ラベル一つで映像に字幕を付けられる？", "클립 라벨만으로 영상에 자막을 달 수 있을까요?"),
+  codec: l("两端为什么要用同一套码本？", "Why must both ends share the codebooks?", "なぜ送信側と受信側で同じ表を使う？", "왜 송수신기가 같은 코드북을 써야 할까요?")
 };
 
 type AiArticle = (typeof aiArticles)[AiAudioLabId];
@@ -184,9 +190,17 @@ export function AiAudioTopicPage({ relatedTopics, language, topic, mode, onBack,
       </header>
       <TopicReadingLayout language={language}>
         {mode === "overview" ? <AiAudioOverview language={language} onOpen={onOpenTopic} /> : <>
-        <section className="sound-topic-section sound-topic-intro"><div><h2>{t("先明确任务，再选择模型", "Define the task before choosing the model", "まずタスクを定義してからモデルを選ぶ", "먼저 작업을 정의한 뒤 모델을 선택하세요")}</h2>{mode === "asr" ? <><p>{detail.explanation[language].split("\n\n")[0]}</p><details className="asr-reading-more"><summary>{t("展开输入与输出说明", "Input and output details", "入力と出力の説明", "입력과 출력 설명")}</summary>{detail.explanation[language].split("\n\n").slice(1).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</details></> : detail.explanation[language].split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></section>
+        <section className="sound-topic-section sound-topic-intro"><div><h2>{introHeadings[mode]?.[language] ?? t("先明确任务，再选择模型", "Define the task before choosing the model", "まずタスクを定義してからモデルを選ぶ", "먼저 작업을 정의한 뒤 모델을 선택하세요")}</h2>{mode === "asr" ? <><p>{detail.explanation[language].split("\n\n")[0]}</p><details className="asr-reading-more"><summary>{t("展开输入与输出说明", "Input and output details", "入力と出力の説明", "입력과 출력 설명")}</summary>{detail.explanation[language].split("\n\n").slice(1).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</details></> : detail.explanation[language].split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></section>
         {mode === "asr" ? <AsrSignalJourney language={language} /> : mode === "tts" ? <TtsPrinciple language={language} /> : mode === "generation" ? <AudioGenerationPrinciple language={language} /> : mode === "event" ? <AudioEventPrinciple language={language} /> : <>
-        <section className="sound-topic-section"><div className="sound-topic-section-heading"><div><h2>{t("这张卡片的 AI 音频链路", "The AI audio path for this topic", "このテーマの AI オーディオ経路", "이 주제의 AI 오디오 경로")}</h2><p>{t("输入表示、模型输出和工程后处理会随任务变化，不能把所有 AI 音频都当成频谱图像分类。", "Input representations, model outputs, and engineering post-processing vary by task; not all AI audio is spectrogram classification.", "入力表現、モデル出力、実装上の後処理はタスクごとに異なり、すべての AI オーディオをスペクトログラム分類とみなすことはできません。", "입력 표현·모델 출력·엔지니어링 후처리는 작업마다 다르며 모든 AI 오디오를 스펙트로그램 분류로 볼 수 없습니다.")}</p></div></div><ol className="ai-topic-flow" aria-label={t("AI 音频处理流程", "AI audio processing flow", "AI オーディオ処理フロー", "AI 오디오 처리 흐름")}>{steps.map((step, index) => <li key={step.title.en}><span>{String(index + 1).padStart(2, "0")}</span><h3>{step.title[language]}</h3><p>{step.detail[language]}</p></li>)}</ol></section>
+        <section className="sound-topic-section">
+          <div className="sound-topic-section-heading"><div>
+            <h2>{mode === "codec" ? t("用两张码表描述一帧声音", "Two codebooks for one frame of sound", "二つの表で音の一フレームを表す", "두 코드북으로 소리 한 프레임 표현하기") : t("这张卡片的 AI 音频链路", "The AI audio path for this topic", "このテーマの AI オーディオ経路", "이 주제의 AI 오디오 경로")}</h2>
+            <p>{mode === "codec" ? t("这里跟踪一个时间位置上的向量。两级 RVQ 用两张表，第一张给近似值，第二张补误差；这不是所有神经编解码器的固定配置。", "Follow one vector at one point in time. In this two-stage RVQ example, the first table gives an approximation and the second refines it. Other codecs need not use two tables.", "一つの時刻のベクトルを追います。この二段 RVQ の例では最初の表で近似し、次の表で誤差を補います。表の数はコーデックによって異なります。", "한 시점의 벡터를 따라가 봅니다. 이 2단계 RVQ 예시에서는 첫 표가 근삿값을 정하고 둘째 표가 오차를 보완합니다. 모든 코덱이 표를 두 개 쓰는 것은 아닙니다.") : t("输入表示、模型输出和工程后处理会随任务变化，不能把所有 AI 音频都当成频谱图像分类。", "Input representations, model outputs, and engineering post-processing vary by task; not all AI audio is spectrogram classification.", "入力表現、モデル出力、実装上の後処理はタスクごとに異なり、すべての AI オーディオをスペクトログラム分類とみなすことはできません。", "입력 표현·모델 출력·엔지니어링 후처리는 작업마다 다르며 모든 AI 오디오를 스펙트로그램 분류로 볼 수 없습니다.")}</p>
+          </div></div>
+          <ol className="ai-topic-flow" aria-label={t("AI 音频处理流程", "AI audio processing flow", "AI オーディオ処理フロー", "AI 오디오 처리 흐름")}>
+            {steps.map((step, index) => <li key={step.title.en}><span>{String(index + 1).padStart(2, "0")}</span><h3>{step.title[language]}</h3><p>{step.detail[language]}</p></li>)}
+          </ol>
+        </section>
         </>}
         {mode === "enhancement" && <section className="sound-topic-section"><AiEnhancementPrinciple language={language} /></section>}
         {mode === "asr" && <AsrPrinciple language={language} />}

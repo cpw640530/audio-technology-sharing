@@ -184,7 +184,7 @@ export const topicLearning: Record<TopicKey, TopicLearning> = {
     question: l("神经编码怎样把音频变成离散码本索引，码率又由什么决定？", "How does a neural codec turn audio into codebook indices, and what sets the bitrate?", "ニューラルコーデックは音声をコードブック索引にどう変え、何がビットレートを決めるのでしょうか。", "신경 코덱은 오디오를 코드북 인덱스로 어떻게 바꾸며 무엇이 비트레이트를 결정할까요?"),
     next: "ai-generation",
     transition: l("这些索引也可成为生成模型的声音 token，但只有匹配的解码器才能重建音频。", "These indices can serve as audio tokens for generation, but reconstruction requires a matching decoder.", "索引は生成モデルの音声 token にもなりますが、再構成には対応デコーダーが必要です。", "인덱스는 생성 모델의 오디오 token이 될 수 있지만 복원에는 대응 디코더가 필요합니다."),
-    labTask: l("先发送一级索引，再加一级：解码端查到了哪些向量？比较误差与码率。", "Send one index, then two. Which vectors does the decoder retrieve? Compare error and bitrate.", "索引を一つ、次に二つ送り、復元ベクトル・誤差・レートを比べます。", "인덱스를 하나, 그다음 둘 보내서 복원 벡터와 오차 및 전송률을 비교합니다.")
+    labTask: l("固定一个坐标，移动另一个，找到两个不同输入却传出同一对编号的例子。比较它们的重建点和残余误差。", "Hold one coordinate fixed and vary the other. Find two inputs that send the same pair of indices; compare their reconstructed points and remaining errors.", "一方の座標を固定してもう一方を動かし、同じ二つの番号を送る異なる入力を探します。復元点と残る誤差を比べてください。", "한 좌표를 고정하고 다른 좌표를 움직여 같은 번호 쌍을 보내는 서로 다른 입력을 찾아보세요. 복원점과 남은 오차를 비교하세요.")
   },
   "meeting-communication": {
     prerequisite: "speech-enhancement",

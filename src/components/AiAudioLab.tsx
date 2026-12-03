@@ -49,10 +49,10 @@ const labTransitions: Record<Exclude<AiAudioLabId, "overview">, LabTransitionCop
     ko: "조건과 표현 예산이 모델이 처리할 latent/token 시퀀스를 정하고, 디코딩 단계에서 그 표현을 재생 가능한 오디오로 되돌립니다."
   },
   event: {
-    zh: "本演示的输入是逐帧类别分数；阈值、连续区间合并和最短时长规则再把分数变成事件区间。",
-    en: "This walkthrough starts from per-frame class scores; thresholding, contiguous-run merging, and minimum-duration rules turn those scores into event intervals.",
-    ja: "このデモはフレームごとのクラススコアから始まり、閾値・連続区間の結合・最短長の規則でイベント区間に変換します。",
-    ko: "이 데모는 프레임별 클래스 점수에서 시작하며, 임계값·연속 구간 병합·최소 지속 시간 규칙으로 이벤트 구간을 만듭니다."
+    zh: "改变阈值时，先看窗口分数，再看被标出的区间。哪些数值没变？变的是模型听到的声音，还是你接受检测结果的条件？",
+    en: "Change the threshold and compare the window scores with the marked intervals. Which numbers stay put? Did the sound change, or did you change the rule for accepting a detection?",
+    ja: "閾値を動かし、窓スコアと表示区間を比べてください。変わっていない数値はどれでしょう。変えたのは音でしょうか、それとも検出を採用する条件でしょうか。",
+    ko: "임계값을 바꾸면서 창 점수와 표시된 구간을 비교하세요. 어떤 값이 그대로인가요? 바뀐 것은 소리인가요, 검출을 채택하는 조건인가요?"
   },
   enhancement: {
     zh: "本教学模型先从局部时频特征估计 mask，再把 mask 作用于幅度并保留相位重建输出；滑块会局部复算选中位置，但不会重新训练或改变音频。",
@@ -61,10 +61,10 @@ const labTransitions: Record<Exclude<AiAudioLabId, "overview">, LabTransitionCop
     ko: "이 교육 모델은 국소 시간-주파수 특징에서 mask를 추정하고 위상을 유지한 채 진폭에 적용해 출력을 재구성합니다. 슬라이더는 선택 위치의 값을 국소적으로 다시 계산하지만 재학습하거나 오디오를 바꾸지는 않습니다."
   },
   codec: {
-    zh: "量化把连续向量变成码本索引；索引级数和每秒帧数决定原始码率，匹配的神经解码器再据此重建 PCM。",
-    en: "Quantization turns continuous vectors into codebook indices; index levels and frames per second determine raw bitrate, after which a matching neural decoder reconstructs PCM.",
-    ja: "量子化で連続ベクトルをコードブックの index に変換し、段数と毎秒フレーム数で生のビットレートを決め、対応するニューラルデコーダが PCM を再構成します。",
-    ko: "양자화는 연속 벡터를 코드북 인덱스로 바꾸며, 단계 수와 초당 프레임 수가 원시 비트레이트를 정한 뒤 대응 신경 디코더가 PCM을 복원합니다."
+    zh: "先看接收端只凭编号能查回什么，再数一帧总共用了几位。这个位数乘以每秒帧数，才是定长索引的码率。",
+    en: "First see what the receiver can retrieve from indices alone. Count the bits in one frame, then multiply by frames per second to get the fixed-width index bitrate.",
+    ja: "まず番号だけで受信側が何を引けるかを見ます。一フレームのビット数を数え、それに毎秒のフレーム数を掛けると固定長索引のビットレートになります。",
+    ko: "먼저 수신기가 번호만으로 무엇을 찾을 수 있는지 보세요. 한 프레임의 비트 수에 초당 프레임 수를 곱해야 고정 길이 인덱스의 비트율이 됩니다."
   }
 };
 

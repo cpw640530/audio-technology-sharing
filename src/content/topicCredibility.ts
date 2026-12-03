@@ -202,7 +202,10 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("输入路径与分数为手工示例，没有音频编码器推理；滑块变化不能表示真实转写准确率，也不是 Qwen3-ASR 的 CTC 实现。", "Paths and scores are hand-built, without audio-encoder inference. Sliders do not measure transcription accuracy; the CTC example is not Qwen3-ASR's decoder.", "経路とスコアは手作りで、音声エンコーダ推論はありません。スライダーは認識精度を測らず、CTC 例は Qwen3-ASR の復号器ではありません。", "경로·점수는 수작업 예시이며 오디오 인코더 추론이 없습니다. 슬라이더는 전사 정확도를 측정하지 않으며 CTC 예시는 Qwen3-ASR 디코더가 아닙니다.")
   },
   "ai-tts": {
-    updatedAt: "2026-12-03", model: "tts", sources: aiModelReferences.tts.sources,
+    updatedAt: "2026-12-03", model: "tts", sources: [...aiModelReferences.tts.sources,
+      { name: "FastSpeech 2 · duration, pitch and energy", url: "https://arxiv.org/abs/2006.04558" },
+      { name: "HiFi-GAN · Mel spectrogram to waveform", url: "https://github.com/jik876/hifi-gan" }
+    ],
     methods: [
       { kind: "calculation", scope: l("固定音素时长展开与帧数预算。", "Expansion of fixed phoneme durations and frame budgets.", "固定音素長の展開とフレーム数の計算。", "고정 음소 길이 확장과 프레임 예산.") },
       { kind: "illustration", scope: l("FastSpeech、flow matching 与语音 token 路线。", "FastSpeech, flow-matching and speech-token routes.", "FastSpeech・flow matching・音声 token の経路。", "FastSpeech·flow matching·음성 token 경로.") }
@@ -240,9 +243,11 @@ export const topicCredibility: Record<TopicKey, Credibility> = {
     assumptions: l("8 kHz、256 点 Hann 窗、hop 128；数据来自 24 条合成训练样本及留出片段。页面载入预计算结果，不是 DPDFNet 全量在线推理，也未验证真实语音泛化。", "8 kHz, 256-point Hann windows, hop 128; 24 synthetic training examples plus held-out clips. The page loads precomputed results, not full online DPDFNet inference; real-speech generalization is unvalidated.", "8 kHz・256 点 Hann 窓・hop 128、合成学習例 24 本と留保クリップを使います。事前計算結果であり、DPDFNet の全体推論や実音声への汎化検証ではありません。", "8 kHz·256점 Hann 창·hop 128, 합성 학습 예시 24개와 별도 평가 클립을 사용합니다. 사전 계산 결과이며 DPDFNet 전체 온라인 추론이나 실제 음성 일반화 검증이 아닙니다.")
   },
   "ai-codec": {
-    updatedAt: "2026-12-03", model: "codec", sources: aiModelReferences.codec.sources,
+    updatedAt: "2026-12-03", model: "codec", sources: [...aiModelReferences.codec.sources,
+      { name: "EnCodec · residual vector quantization", url: "https://github.com/facebookresearch/encodec/blob/main/encodec/quantization/core_vq.py" }
+    ],
     methods: [
-      { kind: "calculation", scope: l("在二维教学码本中查找最近向量，按索引重建并计算误差与定长索引码率。", "Nearest-vector search in toy 2D codebooks, index lookup, reconstruction error and fixed-length index rate.", "教材用の二次元コードブックで最近傍探索・索引による復元・誤差・固定長レートを計算。", "교육용 2차원 코드북에서 최근접 탐색, 인덱스 복원, 오차와 고정 길이 전송률 계산.") },
+      { kind: "calculation", scope: l("用两个固定的二维码本查找最近向量，按索引重建，计算误差和每个向量的索引位数。每秒的码率另需假设帧率，不是实测值。", "Two fixed 2-D codebooks: nearest-vector search, index lookup, reconstruction error and index bits per vector. The bitrate example assumes a frame rate; it is not measured.", "固定の二つの二次元コードブックで最近傍探索・索引による復元・誤差・ベクトル当たりのビット数を計算。ビットレート例は仮定したフレームレートに基づき、実測ではありません。", "고정된 2차원 코드북 두 개로 최근접 탐색, 인덱스 복원, 오차와 벡터당 비트 수를 계산합니다. 비트율 예시는 프레임률을 가정한 값이며 실측이 아닙니다.") },
       { kind: "illustration", scope: l("神经编码器与解码器的角色。", "Roles of the neural encoder and decoder.", "ニューラル符号器と復号器の役割。", "신경 인코더와 디코더의 역할.") }
     ],
     assumptions: l("使用教学码本而非训练权重；向量误差不是听感评分，原始码率不含封包或熵编码。", "Toy codebooks, not trained weights. Vector error is not perceived quality; raw rates exclude packet overhead and entropy coding.", "学習済み重みではなく教材用コードブックです。ベクトル誤差は聴感評価ではなく、生レートはパケットやエントロピー符号化を含みません。", "학습 가중치가 아닌 교육용 코드북입니다. 벡터 오차는 청감 점수가 아니며 원시 전송률은 패킷 및 엔트로피 부호화를 제외합니다.")

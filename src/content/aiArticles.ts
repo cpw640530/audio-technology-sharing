@@ -485,8 +485,8 @@ const aiArticlesSource: Record<AiAudioLabId, AiArticle> = {
     title: { zh: "语音合成 TTS 实验室", en: "Text-to-Speech TTS Lab" },
     eyebrow: { zh: "文本到语音", en: "Text to speech" },
     summary: {
-      zh: "解释文本如何经过规范化、韵律预测、声学模型和声码器生成自然语音。",
-      en: "Explains how text becomes natural speech through normalization, prosody prediction, acoustic models, and vocoders."
+      zh: "文字怎样占用声学帧？先看音素时长怎样展开，再听同一句话只改变词间停顿的结果。页面计算帧数，试听播放预先准备好的语音。",
+      en: "How much time does a word occupy? Inspect phoneme durations in acoustic frames, then hear the same sentence with only its pause changed. Frame counts are calculated here; the speech clips were prepared offline."
     },
     flowLabel: { zh: "语音合成 TTS 图解流程", en: "TTS diagram flow" },
     flow: [
@@ -849,8 +849,8 @@ const aiArticlesSource: Record<AiAudioLabId, AiArticle> = {
     title: { zh: "AI 音频事件识别实验室", en: "AI Audio Event Detection Lab" },
     eyebrow: { zh: "非语音声音识别", en: "Non-speech sound recognition" },
     summary: {
-      zh: "解释哭声、玻璃破碎、狗叫声、警报声等事件如何从频谱模式中被识别。",
-      en: "Explains how events such as baby cries, glass breaks, dog barks, and alarms are recognized from spectral-temporal patterns."
+      zh: "听到叫声的时刻，和分析窗分数超过阈值，是不是一回事？录音案例用离线算好的分数；另一个场景用预设分数单独检验判定规则。",
+      en: "Does a window crossing threshold tell you when a bark started? The recording has offline model scores; a separate preset scene isolates the decision rules."
     },
     flowLabel: { zh: "AI 音频事件识别图解流程", en: "AI audio event detection diagram flow" },
     flow: [
@@ -1218,8 +1218,8 @@ const aiArticlesSource: Record<AiAudioLabId, AiArticle> = {
     title: { zh: "AI 音频编码实验室", en: "AI Audio Coding Lab" },
     eyebrow: { zh: "神经 codec", en: "Neural codec" },
     summary: {
-      zh: "解释神经编码器如何把 PCM 压缩成 token 或 latent，再由神经解码器重建音频。",
-      en: "Explains how neural encoders compress PCM into tokens or latents and how neural decoders reconstruct audio."
+      zh: "移动一个点，就能看出连续坐标怎样变成离散编号。这里复原的是二维向量；真实编解码器还要把一串这样的近似表示解码成波形。",
+      en: "Move a point to see continuous coordinates turn into discrete indices. This exercise reconstructs a 2-D vector. A real codec must also decode a sequence of these approximations into a waveform."
     },
     flowLabel: { zh: "AI 音频编码图解流程", en: "AI audio coding diagram flow" },
     flow: [
@@ -1645,7 +1645,7 @@ Object.assign(ko, {
 Object.assign(ja, {
   "语音合成 TTS 实验室": "音声合成 TTS ラボ",
   "文本到语音": "テキストから音声へ",
-  "解释文本如何经过规范化、韵律预测、声学模型和声码器生成自然语音。": "テキストが正規化、韻律予測、音響モデル、ボコーダーを経て自然な音声になる流れを説明します。",
+  "文字怎样占用声学帧？先看音素时长怎样展开，再听同一句话只改变词间停顿的结果。页面计算帧数，试听播放预先准备好的语音。": "言葉は音響フレームをいくつ使うのでしょう。音素長の展開を見てから、語間の間だけが異なる同じ文を聴き比べます。フレーム数はここで計算し、試聴には用意済みの音声を使います。",
   "语音合成 TTS 图解流程": "音声合成 TTS の図解フロー",
   "输入文本": "入力テキスト",
   "数字、单位、缩写和标点": "数字、単位、略語、句読点",
@@ -1700,7 +1700,7 @@ Object.assign(ja, {
 Object.assign(ko, {
   "语音合成 TTS 实验室": "음성 합성 TTS 랩",
   "文本到语音": "텍스트에서 음성으로",
-  "解释文本如何经过规范化、韵律预测、声学模型和声码器生成自然语音。": "텍스트가 정규화, 운율 예측, 음향 모델, 보코더를 거쳐 자연스러운 음성이 되는 과정을 설명합니다.",
+  "文字怎样占用声学帧？先看音素时长怎样展开，再听同一句话只改变词间停顿的结果。页面计算帧数，试听播放预先准备好的语音。": "단어는 음향 프레임을 몇 개 차지할까요? 음소 길이를 프레임으로 펼쳐 본 뒤 같은 문장에서 쉼만 바꾼 결과를 들어 보세요. 프레임 수는 여기서 계산하고 음성은 미리 준비한 파일을 재생합니다.",
   "语音合成 TTS 图解流程": "음성 합성 TTS 도해 흐름",
   "输入文本": "입력 텍스트",
   "数字、单位、缩写和标点": "숫자, 단위, 약어, 문장 부호",
@@ -1861,7 +1861,7 @@ Object.assign(ko, {
 Object.assign(ja, {
   "AI 音频事件识别实验室": "AI 音響イベント認識ラボ",
   "非语音声音识别": "非音声音響認識",
-  "解释哭声、玻璃破碎、狗叫声、警报声等事件如何从频谱模式中被识别。": "泣き声、ガラス破損、犬の鳴き声、警報音などのイベントをスペクトルパターンから認識する方法を説明します。",
+  "听到叫声的时刻，和分析窗分数超过阈值，是不是一回事？录音案例用离线算好的分数；另一个场景用预设分数单独检验判定规则。": "窓スコアが閾値を超えれば鳴き始めの時刻まで分かるでしょうか。録音例はオフライン計算のスコアを使い、別の設定例で判定規則だけを検証します。",
   "AI 音频事件识别图解流程": "AI 音響イベント認識の図解フロー",
   "环境 PCM 片段": "環境 PCM クリップ",
   "连续监听或触发录音": "連続監視またはトリガー録音",
@@ -1919,7 +1919,7 @@ Object.assign(ja, {
 Object.assign(ko, {
   "AI 音频事件识别实验室": "AI 오디오 이벤트 인식 랩",
   "非语音声音识别": "비음성 소리 인식",
-  "解释哭声、玻璃破碎、狗叫声、警报声等事件如何从频谱模式中被识别。": "울음, 유리 파손, 개 짖는 소리, 경보 같은 이벤트를 스펙트럼 패턴에서 인식하는 방법을 설명합니다.",
+  "听到叫声的时刻，和分析窗分数超过阈值，是不是一回事？录音案例用离线算好的分数；另一个场景用预设分数单独检验判定规则。": "창 점수가 임계값을 넘으면 짖기 시작한 시점까지 알 수 있을까요? 녹음 예시는 오프라인 모델 점수를 쓰고 별도 장면에서는 설정 점수로 판정 규칙만 살펴봅니다.",
   "AI 音频事件识别图解流程": "AI 오디오 이벤트 인식 도해 흐름",
   "环境 PCM 片段": "환경 PCM 클립",
   "连续监听或触发录音": "연속 모니터링 또는 트리거 녹음",
@@ -2087,7 +2087,7 @@ Object.assign(ko, {
 Object.assign(ja, {
   "AI 音频编码实验室": "AI 音声符号化ラボ",
   "神经 codec": "ニューラル codec",
-  "解释神经编码器如何把 PCM 压缩成 token 或 latent，再由神经解码器重建音频。": "ニューラルエンコーダーが PCM を token または latent に圧縮し、ニューラルデコーダーが音声を再構成する流れを説明します。",
+  "移动一个点，就能看出连续坐标怎样变成离散编号。这里复原的是二维向量；真实编解码器还要把一串这样的近似表示解码成波形。": "点を動かし、連続な座標が離散的な番号になる過程を確かめます。ここで再構成するのは二次元ベクトルです。実際のコーデックでは、こうした近似表現の列からさらに波形を復号します。",
   "AI 音频编码图解流程": "AI 音声符号化の図解フロー",
   "PCM 音频帧": "PCM 音声フレーム",
   "原始采样值": "生サンプル値",
@@ -2142,7 +2142,7 @@ Object.assign(ja, {
 Object.assign(ko, {
   "AI 音频编码实验室": "AI 오디오 코딩 랩",
   "神经 codec": "신경 코덱",
-  "解释神经编码器如何把 PCM 压缩成 token 或 latent，再由神经解码器重建音频。": "신경 인코더가 PCM을 토큰 또는 latent로 압축하고 신경 디코더가 오디오를 재구성하는 과정을 설명합니다.",
+  "移动一个点，就能看出连续坐标怎样变成离散编号。这里复原的是二维向量；真实编解码器还要把一串这样的近似表示解码成波形。": "점을 움직여 연속 좌표가 이산 번호로 바뀌는 과정을 확인하세요. 여기서 복원하는 것은 2차원 벡터입니다. 실제 코덱은 이 근사 표현의 열에서 파형까지 복원합니다.",
   "AI 音频编码图解流程": "AI 오디오 코딩 도해 흐름",
   "PCM 音频帧": "PCM 오디오 프레임",
   "原始采样值": "원시 샘플 값",

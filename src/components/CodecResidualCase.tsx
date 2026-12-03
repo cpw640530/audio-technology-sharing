@@ -14,8 +14,8 @@ const localize = (zh: string, en: string, ja: string, ko: string): LocalizedText
 });
 
 const copy = {
-  title: localize("两级残差向量量化（RVQ）玩具", "Two-level residual vector quantization (RVQ)", "2段残差ベクトル量子化（RVQ）", "2단 잔차 벡터 양자화(RVQ)"),
-  badge: localize("AI 编解码器玩具", "AI codec toy", "AI コーデック玩具", "AI 코덱 장난감"),
+  title: localize("两级残差向量量化（RVQ）", "Two-stage residual vector quantization (RVQ)", "2段の残差ベクトル量子化（RVQ）", "2단계 잔차 벡터 양자화(RVQ)"),
+  badge: localize("二维教学码本", "2-D teaching codebooks", "二次元の教材用コードブック", "2차원 교육용 코드북"),
   intro: localize(
     "把一个二维 latent 向量送入两个小码本：第一层找输入的最近码字，第二层只量化剩下的残差，最后把两个码字相加重建。它用于观察索引和重建，不是可部署的 AI 编解码器。",
     "Send one 2-D latent vector through two tiny codebooks: level 1 finds the nearest codeword to the input, level 2 quantizes only the remaining residual, and reconstruction adds the two codewords. This is for inspecting indices and reconstruction, not a deployable AI codec.",
@@ -35,13 +35,13 @@ const copy = {
   reconstruction: localize("重建：c₁ + c₂", "Reconstruction: c₁ + c₂", "再構成：c₁ + c₂", "재구성: c₁ + c₂"),
   error: localize("误差 x - 重建", "Error x - reconstruction", "誤差 x - 再構成", "오차 x - 재구성"),
   indices: localize("两层索引", "Two indices", "2段の索引", "두 인덱스"),
-  nominalRate: localize("名义速率", "Nominal rate", "公称レート", "명목 레이트"),
-  bitsPerIndex: localize("每层索引", "Per index", "各索引", "인덱스당"),
-  bitsPerVector: localize("每个二维向量", "Per 2-D vector", "2次元ベクトルごと", "2차원 벡터당"),
+  nominalRate: localize("传一个向量需要几位？", "How many bits per vector?", "一つのベクトルに何ビット必要？", "벡터 하나에 몇 비트가 필요할까요?"),
+  bitsPerIndex: localize("bit / 索引", "bits / index", "bit / 索引", "bit / 인덱스"),
+  bitsPerVector: localize("bit / 向量", "bits / vector", "bit / ベクトル", "bit / 벡터"),
   rateFormula: localize("2 层 × log₂(4) = 4 bit / 向量", "2 levels x log2(4) = 4 bits / vector", "2段 x log2(4) = 4 bit / ベクトル", "2단계 x log2(4) = 벡터당 4비트"),
-  rateNote: localize("这是查表预算：不计码本存储、熵编码、帧头或其他开销，不能直接当作文件码率。", "This is a lookup budget: codebook storage, entropy coding, headers, and other overhead are excluded, so it is not a file bitrate.", "これは検索の予算であり、コードブック保存・エントロピー符号化・ヘッダーなどを含まないため、ファイルのビットレートではない。", "이는 조회 예산이다. 코드북 저장, 엔트로피 코딩, 헤더와 기타 오버헤드를 제외하므로 파일 비트레이트가 아니다."),
+  rateNote: localize("4 bit 是一个向量的两个编号，还不是码率。假设每秒传 50 个向量，才得到 4 × 50 = 200 bit/s。这只计算定长索引，不含包头或辅助信息，也未做熵编码。", "Four bits cover both indices for one vector, not one second. At an assumed 50 vectors per second, the index payload would be 4 × 50 = 200 bit/s, before entropy coding and excluding headers and side information.", "4 bit は一つのベクトルの二つの番号に必要な量で、毎秒の値ではありません。仮に毎秒 50 ベクトルなら 4 × 50 = 200 bit/s です。固定長索引のみで、ヘッダーや付加情報、エントロピー符号化は含みません。", "4 bit는 1초가 아니라 벡터 하나의 두 번호에 필요한 양입니다. 초당 50개 벡터를 보낸다고 가정하면 4 × 50 = 200 bit/s입니다. 고정 길이 인덱스만 센 값으로 헤더와 부가 정보는 제외하며 엔트로피 부호화도 적용하지 않았습니다."),
   plotLabel: localize("二维码本平面", "2-D codebook plane", "2次元コードブック平面", "2차원 코드북 평면"),
-  plotNote: localize("点坐标是 latent 分量；彩色点随输入滑块更新。", "Coordinates are latent components; colored points update with the input sliders.", "座標は latent の成分で、色付きの点は入力スライダーに合わせて更新する。", "좌표는 latent 성분이며 색 점은 입력 슬라이더에 따라 갱신된다."),
+  plotNote: localize("两轴都是特征坐标，不是时间和音量。试试 (1, −1)：第一级已精确命中，但这里的第二张小表没有零向量，必须选一项，反而会引入误差。", "Both axes are feature coordinates, not time and volume. Try (1, −1): the first stage is exact, but this second codebook has no zero vector. Having to choose an entry actually introduces an error.", "両軸は特徴の座標で、時間や音量ではありません。(1, −1) では一段目がぴったり一致しますが、この二段目の表にはゼロベクトルがなく、必ず一項選ぶため逆に誤差が生じます。", "두 축 모두 특징 좌표이며 시간이나 음량이 아닙니다. (1, −1)에서는 첫 단계가 정확하지만 여기서 쓰는 둘째 표에는 영벡터가 없습니다. 항목 하나를 반드시 골라야 해서 오히려 오차가 생깁니다."),
   inputPoint: localize("输入", "Input", "入力", "입력"),
   reconstructedPoint: localize("重建", "Reconstruction", "再構成", "재구성"),
   levelOnePoint: localize("第 1 层码字", "Level 1 codeword", "第1段コードワード", "1단계 코드워드"),

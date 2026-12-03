@@ -2080,10 +2080,10 @@ export const categories: Category[] = [
       {
         title: { zh: "语音合成 TTS", "zh-Hant": traditional("语音合成 TTS"), en: "Text-to-Speech TTS", ja: "音声合成 TTS", ko: "음성 합성 TTS" },
         summary: {
-          zh: "说明文本转语音、声学模型、声码器、多音色和情感语音。", "zh-Hant": traditional("说明文本转语音、声学模型、声码器、多音色和情感语音。"),
-          en: "Explain text-to-speech, acoustic models, vocoders, multi-speaker voices, and expressive speech.",
-          ja: "テキスト音声合成、音響モデル、ボコーダー、複数話者、表現豊かな音声を説明します。",
-          ko: "텍스트 음성 합성, 음향 모델, 보코더, 다중 화자 음성과 표현력 있는 음성을 설명합니다."
+          zh: "文字给出了要说的词。读音、停顿和语调，又是怎样变成能播放的声音的？", "zh-Hant": traditional("文字给出了要说的词。读音、停顿和语调，又是怎样变成能播放的声音的？"),
+          en: "Text tells us which words to say. How do pronunciation, pauses and intonation become playable sound?",
+          ja: "テキストで言葉は決まります。読み方、間、抑揚はどうやって再生できる音になるのでしょうか。",
+          ko: "텍스트에는 말할 단어가 적혀 있습니다. 발음과 쉼, 억양은 어떻게 재생할 수 있는 소리가 될까요?"
         },
         bullets: [
           { zh: "声学模型与声码器", "zh-Hant": traditional("声学模型与声码器"), en: "Acoustic models and vocoders", ja: "音響モデルとボコーダー", ko: "음향 모델과 보코더" },
@@ -2092,10 +2092,10 @@ export const categories: Category[] = [
         ],
         detail: {
           explanation: {
-            zh: "语音合成把文本转换成自然语音。\n\n现代 TTS 通常先处理文本、读音和韵律，再由声学模型生成声学表示，最后通过声码器输出波形，可用于导航、客服、播客、配音和无障碍阅读。", "zh-Hant": traditional("语音合成把文本转换成自然语音。\n\n现代 TTS 通常先处理文本、读音和韵律，再由声学模型生成声学表示，最后通过声码器输出波形，可用于导航、客服、播客、配音和无障碍阅读。"),
-            en: "Text-to-speech converts text into natural speech.\n\nModern TTS usually normalizes text, predicts pronunciation and prosody, generates acoustic representations, and uses a vocoder to output waveforms for navigation, support, podcasts, dubbing, and accessibility.",
-            ja: "音声合成はテキストを自然な音声へ変換します。\n\n現代の TTS は通常、テキスト、発音、韻律を処理し、音響モデルで音響表現を生成し、ボコーダーで波形を出力します。ナビゲーション、カスタマーサポート、ポッドキャスト、吹き替え、アクセシビリティに利用できます。",
-            ko: "음성 합성은 텍스트를 자연스러운 음성으로 변환합니다.\n\n현대 TTS는 보통 텍스트, 발음과 운율을 처리한 뒤 음향 모델로 음향 표현을 생성하고 보코더로 파형을 출력합니다. 내비게이션, 고객 지원, 팟캐스트, 더빙과 접근성 기능에 사용할 수 있습니다."
+            zh: "让设备用英语说“Hello, AI!”。如果它把 AI 当成一个词，而不是分开念 A、I，先检查读音。如果字母都念对了，只是 Hello 说完很久才听到 A，要检查的是词间停顿。换个更像真人的音色，并不能解决这两个问题。", "zh-Hant": traditional("让设备用英语说“Hello, AI!”。如果它把 AI 当成一个词，而不是分开念 A、I，先检查读音。如果字母都念对了，只是 Hello 说完很久才听到 A，要检查的是词间停顿。换个更像真人的音色，并不能解决这两个问题。"),
+            en: "Ask a device to say “Hello, AI!” in English. If it reads AI as a word instead of the letters A and I, check pronunciation. If the letters sound right but come in too late after Hello, check the pause. A more lifelike voice fixes neither mistake on its own.",
+            ja: "端末に英語で「Hello, AI!」と言わせます。AI を A、I と読まず一語として読んだら発音を確認します。文字の読みは正しくても Hello の後が不自然に空くなら、確認すべきは語間のポーズです。声色だけ変えても直りません。",
+            ko: "기기에 영어로 “Hello, AI!”를 말하게 해 보세요. AI를 A와 I로 나누지 않고 한 단어로 읽는다면 발음을 확인합니다. 글자는 제대로 읽지만 Hello 다음 말이 너무 늦게 나오면 단어 사이의 쉼을 확인해야 합니다. 더 자연스러운 음색으로 바꾸는 것만으로는 해결되지 않습니다."
           },
           termExplanations: [
             {
@@ -2137,10 +2137,10 @@ export const categories: Category[] = [
             initialMode: "tts",
             title: { zh: "语音合成 TTS 实验室", "zh-Hant": traditional("语音合成 TTS 实验室"), en: "Text-to-Speech TTS Lab", ja: "音声合成 TTS ラボ", ko: "음성 합성 TTS 실험실" },
             description: {
-              zh: "对照 Qwen3-TTS 与 CosyVoice 3 的语音生成路线，再检查经典时长展开与 flow matching 的不同；不生成真实语音。", "zh-Hant": traditional("对照 Qwen3-TTS 与 CosyVoice 3 的语音生成路线，再检查经典时长展开与 flow matching 的不同；不生成真实语音。"),
-              en: "Compare Qwen3-TTS and CosyVoice 3, then inspect explicit duration expansion versus flow matching; no speech is generated.",
-              ja: "Qwen3-TTS と CosyVoice 3 を比較し、明示的な長さ展開と flow matching の違いを確認します。音声は生成しません。",
-              ko: "Qwen3-TTS와 CosyVoice 3를 비교하고 명시적 길이 확장과 flow matching의 차이를 확인합니다. 실제 음성은 생성하지 않습니다."
+              zh: "试听两遍“Hello, AI!”：第二遍的 AI 晚了多少？听听两个词本身有没有变慢，再对照时间线。两段音频只编辑了中间的静音，不是两次模型推理。", "zh-Hant": traditional("试听两遍“Hello, AI!”：第二遍的 AI 晚了多少？听听两个词本身有没有变慢，再对照时间线。两段音频只编辑了中间的静音，不是两次模型推理。"),
+              en: "Listen to “Hello, AI!” twice. How much later does AI start? Listen for any change in the words themselves, then check the timeline. Only the silence was edited; these are not two model runs.",
+              ja: "「Hello, AI!」を二度聴き、AI の出だしがどれだけ遅れたか、単語自体も遅くなったかを時間軸で確かめます。変えたのは間の無音だけで、二度のモデル推論ではありません。",
+              ko: "“Hello, AI!”를 두 번 들어 보세요. 두 번째 AI는 얼마나 늦게 시작하나요? 단어 자체도 느려졌는지 듣고 시간축을 확인하세요. 두 번 추론한 것이 아니라 가운데 무음만 편집했습니다."
             },
             buttonLabel: { zh: "打开语音合成 TTS 实验室", "zh-Hant": traditional("打开语音合成 TTS 实验室"), en: "Open text-to-speech TTS lab", ja: "音声合成 TTS ラボを開く", ko: "음성 합성 TTS 실험실 열기" }
           },
@@ -2242,10 +2242,10 @@ export const categories: Category[] = [
       {
         title: { zh: "AI 音频事件识别", "zh-Hant": traditional("AI 音频事件识别"), en: "AI Audio Event Detection", ja: "AI 音響イベント認識", ko: "AI 오디오 이벤트 인식" },
         summary: {
-          zh: "识别哭声、玻璃破碎、狗叫声、警报声等非语音事件。", "zh-Hant": traditional("识别哭声、玻璃破碎、狗叫声、警报声等非语音事件。"),
-          en: "Detect non-speech events such as baby cries, glass breaks, dog barks, and alarms.",
-          ja: "泣き声、ガラスが割れる音、犬の鳴き声、警報などの非音声イベントを認識します。",
-          ko: "울음소리, 유리 파손, 개 짖음과 경보 같은 비음성 이벤트를 감지합니다."
+          zh: "录音里有一声狗叫。给它贴上标签，和找出它从哪一刻开始、哪一刻结束，是两件事。", "zh-Hant": traditional("录音里有一声狗叫。给它贴上标签，和找出它从哪一刻开始、哪一刻结束，是两件事。"),
+          en: "There is a bark in a recording. Naming the sound and marking where it starts and ends are different tasks.",
+          ja: "録音に犬の鳴き声が入っています。音に名前を付けることと、その始まりと終わりを示すことは別の仕事です。",
+          ko: "녹음에 개 짖는 소리가 있습니다. 소리에 이름을 붙이는 것과 시작·종료 시점을 찾는 것은 다른 일입니다."
         },
         bullets: [
           { zh: "声音事件分类", "zh-Hant": traditional("声音事件分类"), en: "Sound event classification", ja: "音響イベント分類", ko: "소리 이벤트 분류" },
@@ -2254,10 +2254,10 @@ export const categories: Category[] = [
         ],
         detail: {
           explanation: {
-            zh: "AI 音频事件识别关注“发生了什么声音”，而不是“说了什么话”。\n\n例如，同一段录音中既有哭声，又有玻璃破碎声。模型从 PCM 的时频特征或学习型表示中估计各类分数；整段分类只能判断是否出现，精确定位还需要时序输出与后处理。", "zh-Hant": traditional("AI 音频事件识别关注“发生了什么声音”，而不是“说了什么话”。\n\n例如，同一段录音中既有哭声，又有玻璃破碎声。模型从 PCM 的时频特征或学习型表示中估计各类分数；整段分类只能判断是否出现，精确定位还需要时序输出与后处理。"),
-            en: "AI audio event detection asks what sound happened, not what words were spoken.\n\nA recording may contain both crying and breaking glass. A model estimates class scores from time-frequency features or learned PCM representations. Clip classification indicates presence; locating boundaries needs temporal outputs and post-processing.",
-            ja: "AI 音響イベント認識は「何を話したか」ではなく「どんな音が起きたか」に注目します。\n\n同じ録音に泣き声とガラス破損が共存し得ます。モデルは PCM の時間周波数特徴や学習表現からクラススコアを推定します。クリップ分類は存在を示すだけで、境界には時系列出力と後処理が必要です。",
-            ko: "AI 오디오 이벤트 인식은 ‘무슨 말을 했는가’가 아니라 ‘어떤 소리가 발생했는가’를 묻습니다.\n\n같은 녹음에 울음과 유리 파손이 함께 있을 수 있습니다. 모델은 PCM의 시간-주파수 특징이나 학습 표현에서 클래스 점수를 추정합니다. 클립 분류는 존재 여부만 나타내며 경계 검출에는 시계열 출력과 후처리가 필요합니다."
+            zh: "想从一堆录音中找出含有狗叫的片段，每段一个标签就有用。要给视频加上“狗叫声”字幕，就还得知道这行字何时出现、何时消失。同一段声音，交付结果不同，需要的标注也不同。", "zh-Hant": traditional("想从一堆录音中找出含有狗叫的片段，每段一个标签就有用。要给视频加上“狗叫声”字幕，就还得知道这行字何时出现、何时消失。同一段声音，交付结果不同，需要的标注也不同。"),
+            en: "To find recordings that contain a bark, a label per clip can be enough. To caption a video with “[barking]”, you also need to know when that caption should appear and disappear. The recording is the same; the annotation you need depends on the job.",
+            ja: "犬の鳴き声を含む録音を探すなら、クリップごとのラベルが役立ちます。映像に「犬の鳴き声」と字幕を付けるなら、表示する時刻と消す時刻も必要です。同じ録音でも目的によって必要な注釈は変わります。",
+            ko: "개가 짖는 녹음을 찾는 데는 클립별 라벨이면 충분할 수 있습니다. 영상에 ‘개 짖는 소리’ 자막을 넣으려면 띄우고 지울 시점까지 알아야 합니다. 같은 녹음이어도 용도에 따라 필요한 주석이 다릅니다."
           },
           termExplanations: [
             {
@@ -2299,10 +2299,10 @@ export const categories: Category[] = [
             initialMode: "event",
             title: { zh: "AI 音频事件识别实验室", "zh-Hant": traditional("AI 音频事件识别实验室"), en: "AI Audio Event Detection Lab", ja: "AI 音響イベント認識ラボ", ko: "AI 오디오 이벤트 인식 실험실" },
             description: {
-              zh: "调节阈值和最短时长，对比预设类别分数、参考标注与检测区间，观察误报和漏检如何变化。", "zh-Hant": traditional("调节阈值和最短时长，对比预设类别分数、参考标注与检测区间，观察误报和漏检如何变化。"),
-              en: "Adjust the threshold and minimum duration; compare preset class scores, reference labels and detected intervals to explore false detections and misses.",
-              ja: "閾値と最短時間を調整し、教材スコア、正解ラベル、検出区間を比較して誤検出と見逃しの変化を確認します。",
-              ko: "임계값과 최소 시간을 조절하고 교육용 점수·참조 주석·검출 구간을 비교하여 오탐과 미탐의 변화를 확인합니다."
+              zh: "先听 5 秒录音，对照人工标注和 YAMNet 离线算出的窗口分数。再用独立的预设场景改变阈值和最短时长，观察哪一次检测消失了。", "zh-Hant": traditional("先听 5 秒录音，对照人工标注和 YAMNet 离线算出的窗口分数。再用独立的预设场景改变阈值和最短时长，观察哪一次检测消失了。"),
+              en: "Listen to a five-second recording and compare a manual annotation with offline YAMNet window scores. Then change the threshold and minimum duration in the separate preset scene: which detection disappears?",
+              ja: "5 秒の録音を聴き、人手の注釈と YAMNet のオフライン窓スコアを比較します。次に別の設定例で閾値と最短長を変えると、どの検出が消えるでしょうか。",
+              ko: "5초 녹음을 듣고 사람이 표시한 구간과 오프라인 YAMNet 창 점수를 비교하세요. 별도 예시 장면에서 임계값과 최소 길이를 바꾸면 어떤 검출이 사라지나요?"
             },
             buttonLabel: { zh: "打开 AI 音频事件识别实验室", "zh-Hant": traditional("打开 AI 音频事件识别实验室"), en: "Open AI audio event detection lab", ja: "AI 音響イベント認識ラボを開く", ko: "AI 오디오 이벤트 인식 실험실 열기" }
           },
@@ -2404,10 +2404,10 @@ export const categories: Category[] = [
       {
         title: { zh: "AI 音频编码", "zh-Hant": traditional("AI 音频编码"), en: "AI Audio Coding", ja: "AI 音声符号化", ko: "AI 오디오 코딩" },
         summary: {
-          zh: "介绍神经音频编码、语义 token、低码率语音和生成式重建。", "zh-Hant": traditional("介绍神经音频编码、语义 token、低码率语音和生成式重建。"),
-          en: "Introduce neural audio coding, semantic tokens, low-bitrate speech, and generative reconstruction.",
-          ja: "ニューラル音声符号化、セマンティック token、低ビットレート音声、生成的再構成を紹介します。",
-          ko: "신경망 오디오 코딩, 의미 token, 저비트레이트 음성과 생성적 복원을 소개합니다."
+          zh: "为什么不传每一个 PCM 样本，只传一串编号，接收端也能重建声音？", "zh-Hant": traditional("为什么不传每一个 PCM 样本，只传一串编号，接收端也能重建声音？"),
+          en: "How can a receiver reconstruct sound from a stream of indices instead of every PCM sample?",
+          ja: "PCM サンプルを一つずつ送らず、番号の列だけで音を再構成できるのはなぜでしょうか。",
+          ko: "PCM 샘플을 하나씩 보내지 않고 번호만 전송해도 어떻게 소리를 복원할 수 있을까요?"
         },
         bullets: [
           { zh: "神经编码器 / 解码器", "zh-Hant": traditional("神经编码器 / 解码器"), en: "Neural encoder / decoder", ja: "ニューラルエンコーダー／デコーダー", ko: "신경망 인코더/디코더" },
@@ -2416,10 +2416,10 @@ export const categories: Category[] = [
         ],
         detail: {
           explanation: {
-            zh: "AI 音频编码用神经网络把 PCM 压缩成离散 token 或连续 latent，再由神经解码器重建波形。\n\n它和 MP3/AAC/Opus 这类传统 codec 不同：传统 codec 主要依赖听觉模型、变换和熵编码，AI codec 则让模型学习哪些声音信息最该保留，甚至可用生成模型补全细节。\n\n它适合低码率语音、实时通信、生成式语音 token、内容编辑和弱网传输，但要关注延迟、算力、跨设备一致性和失真类型。", "zh-Hant": traditional("AI 音频编码用神经网络把 PCM 压缩成离散 token 或连续 latent，再由神经解码器重建波形。\n\n它和 MP3/AAC/Opus 这类传统 codec 不同：传统 codec 主要依赖听觉模型、变换和熵编码，AI codec 则让模型学习哪些声音信息最该保留，甚至可用生成模型补全细节。\n\n它适合低码率语音、实时通信、生成式语音 token、内容编辑和弱网传输，但要关注延迟、算力、跨设备一致性和失真类型。"),
-            en: "AI audio coding uses neural networks to compress PCM into discrete tokens or continuous latents, then reconstructs waveform audio with a neural decoder.\n\nIt differs from traditional codecs such as MP3, AAC, and Opus: traditional codecs rely mainly on psychoacoustic models, transforms, and entropy coding, while AI codecs learn which sound information to preserve and may use generative reconstruction.\n\nIt suits low-bitrate speech, real-time communication, generative speech tokens, content editing, and weak networks, but latency, compute, device consistency, and distortion types matter.",
-            ja: "AI 音声符号化はニューラルネットワークで PCM を離散 token または連続 latent に圧縮し、ニューラルデコーダーで波形音声を再構成します。\n\nMP3、AAC、Opus などの従来 Codec とは異なり、従来 Codec が主に聴覚モデル、変換、エントロピー符号化に依存するのに対し、AI Codec はどの音情報を残すべきかを学習し、生成モデルで細部を補うこともあります。\n\n低ビットレート音声、リアルタイム通信、生成音声 token、コンテンツ編集、弱いネットワークに適しますが、遅延、計算量、デバイス間の一貫性、歪みの種類に注意が必要です。",
-            ko: "AI 오디오 코딩은 신경망으로 PCM을 이산 token 또는 연속 latent로 압축한 뒤 신경망 디코더로 파형 오디오를 복원합니다.\n\nMP3, AAC, Opus 같은 전통 코덱과 다르게 전통 코덱은 주로 청각 모델, 변환과 엔트로피 코딩에 의존하는 반면 AI 코덱은 어떤 소리 정보를 보존할지 학습하고 생성 모델로 세부를 보완할 수도 있습니다.\n\n저비트레이트 음성, 실시간 통신, 생성 음성 token, 콘텐츠 편집과 열악한 네트워크에 적합하지만 지연, 연산량, 장치 간 일관성과 왜곡 유형을 고려해야 합니다."
+            zh: "想象两个人手里有完全相同的色卡。说“第 2 号”比逐项报出颜色数值省事，却会把同一色块附近的颜色都记成一个编号。音频码本的条目不是颜色，也不是预录好的音节，而是模型学到的声音特征向量。\n\n下面以残差向量量化（RVQ）为例，看编码端能省下哪些数据，以及解码端不可能再知道什么。", "zh-Hant": traditional("想象两个人手里有完全相同的色卡。说“第 2 号”比逐项报出颜色数值省事，却会把同一色块附近的颜色都记成一个编号。音频码本的条目不是颜色，也不是预录好的音节，而是模型学到的声音特征向量。\n\n下面以残差向量量化（RVQ）为例，看编码端能省下哪些数据，以及解码端不可能再知道什么。"),
+            en: "Imagine matching a paint swatch over the phone. If both people have the same chart, a row number is enough. But two nearby shades can end up with the same number. An audio codebook stores learned feature vectors, not colors or prerecorded syllables.\n\nResidual vector quantization (RVQ) gives us a concrete way to ask what the encoder can leave out and what the decoder can never recover.",
+            ja: "二人が同じ色見本を持っていれば、色の値を伝えなくても番号で近い色を指定できます。ただし、似た二色が同じ番号に丸められることもあります。音声コードブックに並ぶのは色や録音済みの音節ではなく、学習した音の特徴ベクトルです。\n\n残差ベクトル量子化（RVQ）を例に、何を送らずに済み、何が復元できなくなるかを見ていきます。",
+            ko: "서로 같은 색상표가 있다면 색의 수치를 일일이 불러 주지 않고 번호만 말해도 됩니다. 대신 비슷한 두 색이 같은 번호가 될 수 있습니다. 오디오 코드북에 들어 있는 것은 색이나 미리 녹음한 음절이 아니라 학습한 소리의 특징 벡터입니다.\n\n잔차 벡터 양자화(RVQ)를 예로 들어 무엇을 보내지 않아도 되는지, 무엇은 다시 알아낼 수 없는지 살펴봅니다."
           },
           termExplanations: [
             {
@@ -2434,10 +2434,10 @@ export const categories: Category[] = [
             {
               name: { zh: "latent", "zh-Hant": traditional("latent"), en: "Latent", ja: "潜在表現", ko: "잠재 표현" },
               explanation: {
-                zh: "latent 是模型内部的压缩表示，可以是连续向量或量化后的 token。它不是人能直接听到的音频，而是供解码器重建声音的表示。", "zh-Hant": traditional("latent 是模型内部的压缩表示，可以是连续向量或量化后的 token。它不是人能直接听到的音频，而是供解码器重建声音的表示。"),
-                en: "A latent is a compressed internal representation, either continuous vectors or quantized tokens. It is not directly audible audio; it is used by a decoder to reconstruct sound.",
-                ja: "latent はモデル内部の圧縮表現で、連続ベクトルまたは量子化された token です。人が直接聞ける音声ではなく、デコーダーが音を再構成するための表現です。",
-                ko: "latent는 연속 벡터 또는 양자화된 token 형태의 모델 내부 압축 표현입니다. 사람이 직접 들을 수 있는 오디오가 아니라 디코더가 소리를 복원하는 데 사용하는 표현입니다."
+                zh: "在这条链路中，latent 是编码器输出的连续特征向量；token 是量化器选中的码本编号。编号可用来查回代表向量，却不能查回量化前的精确坐标。", "zh-Hant": traditional("在这条链路中，latent 是编码器输出的连续特征向量；token 是量化器选中的码本编号。编号可用来查回代表向量，却不能查回量化前的精确坐标。"),
+                en: "Here the latent is the encoder’s continuous feature vector; the token is the codebook index chosen by the quantizer. Looking up the index returns a representative vector, not the exact coordinates before quantization.",
+                ja: "この経路では latent は符号器が出す連続特徴ベクトル、token は量子化器が選んだコードブックの番号です。番号から引けるのは代表ベクトルで、量子化前の正確な座標ではありません。",
+                ko: "이 경로에서 latent는 인코더가 출력한 연속 특징 벡터이고 token은 양자화기가 고른 코드북 번호입니다. 번호로 찾는 것은 대표 벡터이지 양자화 전의 정확한 좌표가 아닙니다."
               }
             },
             {
@@ -2451,8 +2451,8 @@ export const categories: Category[] = [
             }
           ],
           keyConcepts: [
-            { zh: "AI codec 的基本流程是 PCM -> 神经编码器 -> token/latent -> 码流/网络 -> 神经解码器 -> PCM。", "zh-Hant": traditional("AI codec 的基本流程是 PCM -> 神经编码器 -> token/latent -> 码流/网络 -> 神经解码器 -> PCM。"), en: "The basic AI codec flow is PCM -> neural encoder -> token/latent -> bitstream/network -> neural decoder -> PCM.", ja: "AI Codec の基本フローは PCM -> ニューラルエンコーダー -> token/latent -> ビットストリーム／ネットワーク -> ニューラルデコーダー -> PCM です。", ko: "AI 코덱의 기본 흐름은 PCM -> 신경망 인코더 -> token/latent -> 비트스트림/네트워크 -> 신경망 디코더 -> PCM입니다." },
-            { zh: "AI 编码和传统音频编解码卡片不冲突：传统卡片讲 PCM/WAV/MP3/AAC/Opus 的工程和原理，这里讲学习型压缩表示和神经重建。", "zh-Hant": traditional("AI 编码和传统音频编解码卡片不冲突：传统卡片讲 PCM/WAV/MP3/AAC/Opus 的工程和原理，这里讲学习型压缩表示和神经重建。"), en: "AI coding does not conflict with the traditional audio-codec card: that card explains PCM/WAV/MP3/AAC/Opus engineering and principles, while this one covers learned compressed representations and neural reconstruction.", ja: "AI 符号化は従来の音声 Codec カードと競合しません。従来カードは PCM/WAV/MP3/AAC/Opus の工学と原理、こちらは学習型圧縮表現とニューラル再構成を扱います。", ko: "AI 코딩은 전통 오디오 코덱 카드와 충돌하지 않습니다. 전통 카드는 PCM/WAV/MP3/AAC/Opus의 공학과 원리를 설명하고 이 카드는 학습형 압축 표현과 신경망 복원을 다룹니다." },
+            { zh: "表项个数决定一个定长索引占几位；每秒要发几个索引，才决定索引的总码率。PCM 的采样率不是 token 帧率。", "zh-Hant": traditional("表项个数决定一个定长索引占几位；每秒要发几个索引，才决定索引的总码率。PCM 的采样率不是 token 帧率。"), en: "Codebook size sets the bits per fixed-width index. Multiply by the number of indices sent each second to get their bitrate. The PCM sample rate is not the token frame rate.", ja: "コードブックの項目数で固定長の索引に必要なビット数が決まります。それに毎秒の索引数を掛けたものが索引のビットレートで、PCM のサンプルレートは token のフレームレートではありません。", ko: "코드북 크기가 고정 길이 인덱스 하나에 필요한 비트 수를 결정합니다. 여기에 초당 전송하는 인덱스 수를 곱하면 인덱스 비트율이 됩니다. PCM 샘플레이트와 토큰 프레임률은 다릅니다." },
+            { zh: "码本保存的是模型学到的代表向量；编号并没有跨模型通用的含义。用错码本，即使每一位都传对了也可能解出不同的特征。", "zh-Hant": traditional("码本保存的是模型学到的代表向量；编号并没有跨模型通用的含义。用错码本，即使每一位都传对了也可能解出不同的特征。"), en: "Codebook entries are learned representative vectors. Indices are not universal: with the wrong codebook, even perfectly transmitted bits can decode to different features.", ja: "コードブックの項目は学習した代表ベクトルです。番号の意味はモデル共通ではないため、1 ビットも誤らず送れても、別のコードブックを使うと異なる特徴を引くことがあります。", ko: "코드북 항목은 학습된 대표 벡터입니다. 번호의 의미는 모델마다 다르므로 비트가 정확히 전송돼도 다른 코드북을 쓰면 다른 특징이 복원될 수 있습니다." },
             { zh: "低码率并不等于无损；AI codec 可能保留语音可懂度，但改变空间感、背景声、瞬态或音色细节。", "zh-Hant": traditional("低码率并不等于无损；AI codec 可能保留语音可懂度，但改变空间感、背景声、瞬态或音色细节。"), en: "Low bitrate does not mean lossless; an AI codec may preserve intelligibility while changing spatial cues, background sound, transients, or timbre details.", ja: "低ビットレートはロスレスを意味しません。AI Codec は音声の明瞭度を保ちながら、空間手掛かり、背景音、過渡、音色の細部を変えることがあります。", ko: "저비트레이트가 무손실을 뜻하지는 않습니다. AI 코덱은 음성 명료도를 보존하면서 공간 단서, 배경음, 과도 응답이나 음색 세부를 바꿀 수 있습니다." },
             { zh: "实时通信要看算法延迟、帧长、丢包恢复和端侧算力；离线生成则更看自然度和一致性。", "zh-Hant": traditional("实时通信要看算法延迟、帧长、丢包恢复和端侧算力；离线生成则更看自然度和一致性。"), en: "Real-time communication depends on algorithmic latency, frame size, packet-loss recovery, and edge compute; offline generation focuses more on naturalness and consistency.", ja: "リアルタイム通信ではアルゴリズム遅延、フレーム長、パケット損失回復、エッジ計算量を見ます。オフライン生成では自然さと一貫性をより重視します。", ko: "실시간 통신은 알고리즘 지연, 프레임 길이, 패킷 손실 복구와 엣지 연산에 좌우되며 오프라인 생성은 자연스러움과 일관성을 더 중시합니다." }
           ],
@@ -2461,10 +2461,10 @@ export const categories: Category[] = [
             initialMode: "codec",
             title: { zh: "AI 音频编码实验室", "zh-Hant": traditional("AI 音频编码实验室"), en: "AI Audio Coding Lab", ja: "AI 音声符号化ラボ", ko: "AI 오디오 코딩 실험실" },
             description: {
-              zh: "对照 WavTokenizer 与流式 Mimi，区分 token 帧率、码率、量化与传输封装，并查看经典编码基础。", "zh-Hant": traditional("对照 WavTokenizer 与流式 Mimi，区分 token 帧率、码率、量化与传输封装，并查看经典编码基础。"),
-              en: "Compare WavTokenizer with streaming Mimi; distinguish token frame rate, bitrate, quantization and packetization, alongside classic coding foundations.",
-              ja: "WavTokenizer と流式 Mimi を比較し、token フレーム率・ビットレート・量子化・パケット化と従来符号化の基礎を区別します。",
-              ko: "WavTokenizer와 스트리밍 Mimi를 비교하고 token 프레임률·비트율·양자화·패킷화와 기존 코딩 기초를 구분합니다."
+              zh: "保持 x₁ = −0.40，把 x₀ 从 0.70 移到 0.80。输入变了，为什么发出的两个编号和重建点都没动？回看每一级选中的码字。", "zh-Hant": traditional("保持 x₁ = −0.40，把 x₀ 从 0.70 移到 0.80。输入变了，为什么发出的两个编号和重建点都没动？回看每一级选中的码字。"),
+              en: "Keep x₁ = −0.40 and move x₀ from 0.70 to 0.80. The input changed. Why did the two indices and the reconstructed point stay put? Check which codeword each stage chose.",
+              ja: "x₁ = −0.40 のまま x₀ を 0.70 から 0.80 に動かします。入力が変わっても二つの番号と復元点が変わらないのはなぜでしょう。各段が選んだコードワードを確かめてください。",
+              ko: "x₁ = −0.40으로 두고 x₀를 0.70에서 0.80으로 옮겨 보세요. 입력이 바뀌었는데 두 번호와 복원점은 왜 그대로일까요? 각 단계가 고른 코드워드를 확인하세요."
             },
             buttonLabel: { zh: "打开 AI 音频编码实验室", "zh-Hant": traditional("打开 AI 音频编码实验室"), en: "Open AI audio coding lab", ja: "AI 音声符号化ラボを開く", ko: "AI 오디오 코딩 실험실 열기" }
           },
